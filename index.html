@@ -105,7 +105,7 @@
         .subject-preview-box { background: var(--input-bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
         .subject-text { font-family: monospace; font-size: 13px; color: #38bdf8; word-break: break-all; }
 
-        /* Palco de Pré-visualização do E-mail (Fundo claro controlado para simular exatamente o Zimbra) */
+        /* Palco de Pré-visualização do E-mail */
         .preview-wrapper { background: #e2e8f0; border-radius: 8px; padding: 18px; overflow-x: auto; border: 1px solid var(--border-bright); min-height: 140px; }
         .preview-empty { color: #475569; text-align: center; padding: 35px 15px; font-size: 14px; font-weight: 500; }
         
@@ -208,7 +208,7 @@
                         🔍 Modo Triagem
                         <select id="report-triage">
                             <option value="ALL">Todos os Defeitos</option>
-                            <option value="TODAY">Apenas Novos de Hoje (🆕)</option>
+                            <option value="TODAY">Apenas Novos de Hoje (★)</option>
                             <option value="CRITICAL">Apenas Reincidentes (+1 dia)</option>
                         </select>
                     </label>
@@ -266,7 +266,7 @@
         const docRef = doc(db, "controle", "cameras");
 
         let cameraData = [];
-        let lastSnapshots = {}; // { A: { dateLabel, items: [{id, name, desc}] }, B: ..., C: ... }
+        let lastSnapshots = {};
         let currentGroup = 'A';
         let unsubscribeSnapshot = null;
         let currentReportState = null;
@@ -493,7 +493,9 @@
         }
 
         // ==========================================================
-        // CONSTRUTOR DO RELATÓRIO EXECUTIVO (HTML ZIMBRA + TEXTO WHATSAPP)
+        // CONSTRUTOR DO RELATÓRIO EXECUTIVO (100% COMPATÍVEL COM ZIMBRA)
+        // Nota: Usa símbolos Unicode BMP (U+0000 a U+FFFF) na versão HTML
+        // para que o editor do Zimbra nunca converta emojis em \uD83D\uXXXX!
         // ==========================================================
         function construirRelatorio(params) {
             const { group, diaStr, mesStr, anoStr, dataCurta, orientation, triage } = params;
@@ -551,7 +553,7 @@
                 rowsHtml = `
                     <tr style="background-color: #ffffff;">
                         <td colspan="4" style="padding: 20px; text-align: center; color: #475569; font-style: italic;">
-                            ✅ Nenhum equipamento com defeito registrado para este filtro.
+                            &#9989; Nenhum equipamento com defeito registrado para este filtro.
                         </td>
                     </tr>`;
             } else {
@@ -567,15 +569,15 @@
 
                     let timeBadge = '';
                     if (item.dias === 0) {
-                        timeBadge = `<span style="background-color: #dcfce7; color: #166534; padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: bold; display: inline-block;">🆕 Hoje</span>`;
+                        timeBadge = `<span style="background-color: #dcfce7; color: #166534; padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: bold; display: inline-block;">&#9733; Hoje</span>`;
                     } else if (item.dias < 4) {
-                        timeBadge = `<span style="background-color: #fef3c7; color: #92400e; padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: bold; display: inline-block;">⏳ ${item.dias} ${item.dias === 1 ? 'dia' : 'dias'}</span>`;
+                        timeBadge = `<span style="background-color: #fef3c7; color: #92400e; padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: bold; display: inline-block;">&#9203; ${item.dias} ${item.dias === 1 ? 'dia' : 'dias'}</span>`;
                     } else {
-                        timeBadge = `<span style="background-color: #fee2e2; color: #991b1b; padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: bold; display: inline-block;">🔥 ${item.dias} dias</span>`;
+                        timeBadge = `<span style="background-color: #fee2e2; color: #991b1b; padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: bold; display: inline-block;">&#9650; ${item.dias} dias</span>`;
                     }
 
                     const massBadge = isMassOutage
-                        ? `<div style="margin-top: 4px;"><span style="font-size: 10px; background-color: #be123c; color: #ffffff; padding: 2px 6px; border-radius: 3px; font-weight: bold; display: inline-block;">🚨 ${item.pontos.length} CÂMERAS OFF</span></div>`
+                        ? `<div style="margin-top: 4px;"><span style="font-size: 10px; background-color: #be123c; color: #ffffff; padding: 2px 6px; border-radius: 3px; font-weight: bold; display: inline-block;">&#9888; ${item.pontos.length} CÂMERAS OFF</span></div>`
                         : '';
 
                     const pontosFormattedHtml = item.pontos.map(p => `• ${p}`).join('<br>');
@@ -598,9 +600,9 @@
                 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f8fafc; border-left: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; border-collapse: collapse; font-size: 12px;">
                     <tr>
                         <td style="padding: 12px 18px; color: #334155; line-height: 1.6;">
-                            <div style="font-weight: bold; color: #0f172a; margin-bottom: 4px;">🔄 Movimentação desde a última conferência (${snap.dateLabel}):</div>
-                            ${resolvedNames.length > 0 ? `<div><span style="color: #15803d; font-weight: bold;">✅ Resolvidos / Normalizados (${resolvedNames.length}):</span> ${resolvedNames.join(', ')}</div>` : ''}
-                            ${newNames.length > 0 ? `<div><span style="color: #b91c1c; font-weight: bold;">🆕 Novas ocorrências (${newNames.length}):</span> ${newNames.join(', ')}</div>` : ''}
+                            <div style="font-weight: bold; color: #0f172a; margin-bottom: 4px;">&#8635; Movimentação desde a última conferência (${snap.dateLabel}):</div>
+                            ${resolvedNames.length > 0 ? `<div><span style="color: #15803d; font-weight: bold;">&#9989; Resolvidos / Normalizados (${resolvedNames.length}):</span> ${resolvedNames.join(', ')}</div>` : ''}
+                            ${newNames.length > 0 ? `<div><span style="color: #b91c1c; font-weight: bold;">&#9733; Novas ocorrências (${newNames.length}):</span> ${newNames.join(', ')}</div>` : ''}
                         </td>
                     </tr>
                 </table>`;
@@ -612,18 +614,18 @@
         <tr>
             <td style="padding: 18px 22px; color: #ffffff;">
                 <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: #38bdf8; font-weight: bold; margin-bottom: 4px;">
-                    🛡️ CENTRAL DE COMANDO E CONTROLE • MONITORAMENTO CFTV${triageBadgeText}
+                    &#9632; CENTRAL DE COMANDO E CONTROLE • MONITORAMENTO CFTV${triageBadgeText}
                 </div>
                 <div style="font-size: 19px; font-weight: bold; color: #ffffff;">
                     Relação de Câmeras com Defeito — Grupo ${group}
                 </div>
                 <div style="font-size: 13px; color: #cbd5e1; margin-top: 4px;">
-                    📅 Data do Relatório: <strong>${dataCabecalho}</strong>
+                    &#9703; Data do Relatório: <strong>${dataCabecalho}</strong>
                 </div>
             </td>
             <td align="right" style="padding: 18px 22px; vertical-align: middle;">
                 <span style="background-color: #131e36; border: 1px solid #334155; color: #f8fafc; padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; display: inline-block;">
-                    ⚠️ ${totalOcorrencias} ${totalOcorrencias === 1 ? 'Ocorrência' : 'Ocorrências'}
+                    &#9888; ${totalOcorrencias} ${totalOcorrencias === 1 ? 'Ocorrência' : 'Ocorrências'}
                 </span>
             </td>
         </tr>
@@ -633,10 +635,10 @@
         <tr>
             <td style="padding: 10px 22px; font-size: 12px; color: #334155;">
                 <strong>Resumo Técnico:</strong> &nbsp;
-                <span style="color: #0369a1; font-weight: bold;">🔵 INTEL: ${totalIntel}</span> &nbsp;|&nbsp;
-                <span style="color: #c2410c; font-weight: bold;">🟠 HIK: ${totalHik}</span> &nbsp;|&nbsp;
-                <span style="color: #b45309; font-weight: bold;">⏳ Reincidentes (+1d): ${totalReincidentes}</span> &nbsp;|&nbsp;
-                <span style="color: #b91c1c; font-weight: bold;">🔥 Críticos (+4d): ${totalCriticos}</span>
+                <span style="color: #0369a1; font-weight: bold;"><span style="color: #0284c7; font-size: 14px;">&#9679;</span> INTEL: ${totalIntel}</span> &nbsp;|&nbsp;
+                <span style="color: #c2410c; font-weight: bold;"><span style="color: #ea580c; font-size: 14px;">&#9679;</span> HIK: ${totalHik}</span> &nbsp;|&nbsp;
+                <span style="color: #b45309; font-weight: bold;">&#9203; Reincidentes (+1d): ${totalReincidentes}</span> &nbsp;|&nbsp;
+                <span style="color: #b91c1c; font-weight: bold;">&#9650; Críticos (+4d): ${totalCriticos}</span>
             </td>
         </tr>
     </table>
@@ -662,6 +664,7 @@
     </div>
 </div>`.trim();
 
+            // Versão Texto Puro Estruturado (Para WhatsApp Web - suporta emojis completos)
             let plainText = `🛡️ *RELAÇÃO DE CÂMERAS COM DEFEITO — GRUPO ${group}*\n`;
             plainText += `📅 Data: *${dataCabecalho}* | ⚠️ Total: *${totalOcorrencias}*\n`;
             plainText += `🔵 INTEL: ${totalIntel} | 🟠 HIK: ${totalHik} | 🔥 Críticos (+4d): ${totalCriticos}\n`;
@@ -799,8 +802,10 @@
                 return;
             }
             const { htmlOutput, plainText } = construirRelatorio(currentReportState);
+            // Sanitiza qualquer caractere fora do BMP (surrogate pairs) antes de enviar ao Zimbra
+            const safeHtmlOutput = htmlOutput.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '&#9670;');
             try {
-                const blobHtml = new Blob([htmlOutput], { type: 'text/html' });
+                const blobHtml = new Blob([safeHtmlOutput], { type: 'text/html' });
                 const blobText = new Blob([plainText], { type: 'text/plain' });
                 await navigator.clipboard.write([
                     new ClipboardItem({ 'text/html': blobHtml, 'text/plain': blobText })
