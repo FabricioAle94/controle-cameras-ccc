@@ -5,123 +5,817 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Central de Controle de Câmeras • CCC</title>
     <style>
-        /* TEMA ULTRA ESCURO (AZUL MEIA-NOITE / QUASE PRETO) */
+        /* TEMA ULTRA ESCURO DE ALTO CONTRASTE (AZUL MEIA-NOITE / QUASE PRETO) */
         :root {
-            --bg-color: #050911;          /* Fundo principal quase preto azulado */
+            color-scheme: dark;
+            --bg-color: #050911;          /* Fundo principal */
             --primary: #0b1220;           /* Cartões e tabela */
+            --primary-2: #0f172a;         /* Cabeçalhos secundários */
             --primary-hover: #131e36;     /* Hover de linhas e botões */
             --input-bg: #070c16;          /* Campos de entrada */
-            --border: #1e293b;            /* Bordas sutis de alto contraste */
+            --border: #1e293b;            /* Bordas sutis */
             --border-bright: #334155;     /* Bordas em destaque */
             --accent: #3b82f6;            /* Azul vibrante principal */
             --accent-hover: #2563eb;
-            --success: #10b981;           /* Verde esmeralda nítido */
-            --warning: #f59e0b;           /* Âmbar para atenção */
-            --danger: #ef4444;            /* Vermelho vibrante para defeitos */
+            --success: #10b981;           /* Verde esmeralda */
+            --warning: #f59e0b;           /* Âmbar */
+            --orange: #f97316;            /* Laranja DVR fora */
+            --purple: #a855f7;            /* Roxo Offline */
+            --danger: #ef4444;            /* Vermelho Defeito */
             --archive: #64748b;           /* Cinza ardósia */
-            --text: #f8fafc;              /* Branco puro suave */
-            --text-muted: #94a3b8;        /* Cinza claro legível */
+            --text: #f8fafc;              /* Texto principal de alto contraste */
+            --text-soft: #e2e8f0;         /* Texto secundário nítido */
+            --text-muted: #94a3b8;        /* Legendas */
         }
-        
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text); line-height: 1.4; }
-        
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top center, #0b1426 0%, var(--bg-color) 65%);
+            color: var(--text);
+            line-height: 1.45;
+            min-height: 100vh;
+        }
+
+        /* GARANTIA DE LEGIBILIDADE EM TODOS OS SELECTS E OPTIONS */
+        select, input {
+            color-scheme: dark;
+            background-color: var(--input-bg);
+            color: var(--text);
+            border: 1px solid var(--border-bright);
+        }
+        select option {
+            background-color: #0b1220;
+            color: #f8fafc;
+            font-weight: 600;
+            padding: 8px;
+        }
+
         /* TELA DE LOGIN */
-        #login-container { height: 100vh; display: flex; justify-content: center; align-items: center; background: radial-gradient(circle at top, #0f172a 0%, #050911 70%); padding: 20px; }
-        .login-box { background: var(--primary); padding: 40px; border-radius: 12px; border: 1px solid var(--border-bright); box-shadow: 0 20px 50px rgba(0,0,0,0.8); width: 100%; max-width: 400px; text-align: center; }
+        #login-container {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top, #0f172a 0%, #050911 70%);
+            padding: 20px;
+        }
+        .login-box {
+            background: var(--primary);
+            padding: 40px;
+            border-radius: 14px;
+            border: 1px solid var(--border-bright);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
         .login-box h2 { color: var(--text); margin-bottom: 8px; font-size: 22px; }
         .login-box p { color: var(--text-muted); font-size: 13px; margin-bottom: 24px; }
-        .login-input { width: 100%; padding: 12px 14px; margin-bottom: 14px; border: 1px solid var(--border-bright); background: var(--input-bg); color: var(--text); border-radius: 6px; font-size: 15px; }
-        .login-input:focus { outline: none; border-color: var(--accent); }
-        .btn-login { width: 100%; padding: 12px; background: var(--accent); color: white; border: none; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .login-input {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border-bright);
+            background: var(--input-bg);
+            color: var(--text);
+            border-radius: 8px;
+            font-size: 15px;
+        }
+        .login-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.2); }
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
         .btn-login:hover { background: var(--accent-hover); }
-        #login-error { color: var(--danger); margin-top: 12px; font-size: 13px; font-weight: bold; display: none; }
+        #login-error { color: #fca5a5; margin-top: 12px; font-size: 13px; font-weight: 700; display: none; }
 
         /* PAINEL PRINCIPAL */
         #app-container { display: none; padding: 20px; max-width: 1440px; margin: 0 auto; }
-        
-        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; background: var(--primary); color: var(--text); padding: 20px 24px; border-radius: 10px; border: 1px solid var(--border); flex-wrap: wrap; gap: 15px; }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #0f172a 0%, #0b1220 100%);
+            color: var(--text);
+            padding: 20px 24px;
+            border-radius: 14px;
+            border: 1px solid var(--border-bright);
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
         .header-title-area { display: flex; flex-direction: column; gap: 6px; }
-        .header-title-area h1 { font-size: 22px; letter-spacing: -0.3px; }
-        .header-actions { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
-        .btn-logout { background: transparent; border: 1px solid var(--border-bright); color: var(--text-muted); padding: 4px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; transition: 0.2s; }
-        .btn-logout:hover { background: var(--border); color: var(--text); }
-        
+        .header-title-area h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; color: #f8fafc; }
+        .header-actions { display: flex; align-items: center; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
+        .btn-logout {
+            background: #0f172a;
+            border: 1px solid var(--border-bright);
+            color: var(--text-soft);
+            padding: 6px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn-logout:hover { background: var(--primary-hover); border-color: var(--accent); color: #ffffff; }
+        .btn-admin-toggle {
+            background: rgba(59, 130, 246, 0.14);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #93c5fd;
+            padding: 6px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+        .btn-admin-toggle:hover { background: rgba(59, 130, 246, 0.25); color: #ffffff; }
+
         .dashboard { display: flex; gap: 12px; flex-wrap: wrap; }
-        .stat-card { background: var(--input-bg); padding: 10px 18px; border-radius: 8px; border: 1px solid var(--border); text-align: center; min-width: 95px; }
-        .stat-card small { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.85; }
-        .stat-card span { display: block; font-size: 24px; font-weight: bold; margin-top: 2px; }
-        
-        .controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; gap: 12px; flex-wrap: wrap; }
+        .stat-card {
+            background: var(--input-bg);
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border-bright);
+            text-align: center;
+            min-width: 100px;
+        }
+        .stat-card small { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-muted); font-weight: 700; }
+        .stat-card span { display: block; font-size: 24px; font-weight: 800; margin-top: 2px; }
+
+        /* =========================================================
+           CARD EXPANSÍVEL DO CALENDÁRIO AUTOMÁTICO (DOM -> SÁB)
+           ========================================================= */
+        .calendar-card {
+            background: var(--primary);
+            border: 1px solid var(--border-bright);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
+            margin-bottom: 18px;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .calendar-card.is-open {
+            border-color: rgba(59, 130, 246, 0.6);
+            box-shadow: 0 20px 46px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(59, 130, 246, 0.15);
+        }
+
+        .calendar-card-bar {
+            padding: 16px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            background: linear-gradient(90deg, #0f172a 0%, #131e36 100%);
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s ease;
+        }
+        .calendar-card-bar:hover {
+            background: linear-gradient(90deg, #131e36 0%, #172544 100%);
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .card-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+            flex-shrink: 0;
+        }
+        .card-title-text h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .card-subtitle {
+            font-size: 12.5px;
+            color: var(--text-soft);
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .month-pill-tag {
+            background: rgba(59, 130, 246, 0.22);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            color: #bfdbfe;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+        .today-inline-pill {
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.42);
+            color: #6ee7b7;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+        .today-inline-pill.is-off {
+            background: rgba(148, 163, 184, 0.14);
+            border-color: rgba(148, 163, 184, 0.38);
+            color: #e2e8f0;
+        }
+
+        .card-actions-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .card-actions-group select {
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-cal-download {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #022c22;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 14px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.18s;
+        }
+        .btn-cal-download:hover { filter: brightness(1.07); transform: translateY(-1px); }
+
+        .btn-cal-jump {
+            background: rgba(59, 130, 246, 0.22);
+            color: #dbeafe;
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.18s;
+        }
+        .btn-cal-jump:hover { background: var(--accent); color: #ffffff; }
+
+        .btn-toggle-cal {
+            background: #0b1220;
+            color: #f8fafc;
+            border: 1px solid var(--border-bright);
+            border-radius: 8px;
+            padding: 8px 13px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: 0.18s;
+        }
+        .btn-toggle-cal:hover { border-color: var(--accent); color: #93c5fd; }
+
+        .chevron-icon {
+            display: inline-block;
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            font-size: 11px;
+        }
+        .calendar-card.is-open .chevron-icon {
+            transform: rotate(180deg);
+        }
+
+        /* TRANSIÇÃO SUAVE DE ABERTURA DO CALENDÁRIO */
+        .calendar-collapse-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition:
+                grid-template-rows 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.34s ease;
+        }
+        .calendar-card.is-open .calendar-collapse-wrapper {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+        .calendar-collapse-inner {
+            overflow: hidden;
+        }
+        .calendar-body-pad {
+            padding: 18px 22px 22px;
+            border-top: 1px solid var(--border);
+            background: #070c16;
+        }
+
+        /* ÁREA ADMINISTRADOR (PREPARADA PARA EDIÇÃO FUTURA SEM ALTERAR O AUTOMÁTICO) */
+        .admin-drawer {
+            display: none;
+            background: #0b1220;
+            border: 1px dashed #3b82f6;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+        }
+        .admin-drawer.open { display: block; }
+        .admin-drawer h4 { font-size: 13px; color: #93c5fd; margin-bottom: 10px; }
+        .admin-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+        .admin-controls label { font-size: 11.5px; color: var(--text-soft); display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+        .admin-controls select, .admin-controls input { padding: 7px 10px; border-radius: 6px; font-size: 12.5px; }
+
+        /* FOLHA DO CALENDÁRIO TRADICIONAL (DOMINGO A SÁBADO) */
+        .calendar-sheet {
+            background: #080e1a;
+            border: 1px solid var(--border-bright);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .cal-sheet-header {
+            background: linear-gradient(135deg, #162238 0%, #0f172a 100%);
+            border: 1px solid var(--border-bright);
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .cal-sheet-header h3 {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .cal-legend {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 11.5px;
+            color: var(--text-soft);
+        }
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #0b1220;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border-bright);
+            font-weight: 600;
+        }
+        .dot-a { width: 8px; height: 8px; border-radius: 50%; background: #3b82f6; }
+        .dot-b { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
+        .dot-c { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+        .dot-off { width: 8px; height: 8px; border-radius: 50%; background: #64748b; }
+
+        .weekday-header-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .weekday-col-title {
+            text-align: center;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            padding: 9px 4px;
+            border-radius: 8px;
+            background: #0f172a;
+            color: #f8fafc;
+            border: 1px solid var(--border-bright);
+        }
+        .weekday-col-title.is-off-col {
+            color: #cbd5e1;
+            background: #0b1220;
+            border-color: var(--border);
+        }
+
+        .month-matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .day-cell {
+            background: var(--primary);
+            border: 1px solid var(--border-bright);
+            border-radius: 10px;
+            padding: 10px;
+            min-height: 112px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: border-color 0.18s, background 0.18s;
+        }
+        .day-cell:hover {
+            border-color: var(--accent);
+            background: #101b30;
+        }
+        .day-cell.is-empty {
+            background: rgba(11, 18, 32, 0.32);
+            border: 1px dashed rgba(51, 65, 85, 0.45);
+            pointer-events: none;
+        }
+        .day-cell.is-off-day {
+            background: #090f1c;
+            border-color: var(--border);
+        }
+        .day-cell.is-off-day:hover {
+            border-color: var(--border-bright);
+        }
+        .day-cell.is-today {
+            border: 2px solid #38bdf8;
+            background: #10203d;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+        }
+
+        .cell-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .day-number {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #f8fafc;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #162238;
+        }
+        .day-cell.is-today .day-number {
+            background: #0284c7;
+            color: #ffffff;
+        }
+        .day-cell.is-off-day .day-number {
+            background: #111827;
+            color: #cbd5e1;
+        }
+        .tag-today {
+            background: rgba(56, 189, 248, 0.22);
+            color: #bae6fd;
+            border: 1px solid rgba(56, 189, 248, 0.5);
+            font-size: 9.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            letter-spacing: 0.4px;
+        }
+        .tag-manual {
+            background: rgba(245, 158, 11, 0.22);
+            color: #fde68a;
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            font-size: 9.5px;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 999px;
+        }
+
+        .cell-middle {
+            text-align: center;
+            margin: auto 0;
+        }
+        .shift-name {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 6px;
+        }
+        .group-badge {
+            display: inline-block;
+            padding: 3px 11px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+        .grp-A { background: rgba(59, 130, 246, 0.24); color: #bfdbfe; border: 1px solid rgba(59, 130, 246, 0.55); }
+        .grp-B { background: rgba(245, 158, 11, 0.24); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.55); }
+        .grp-C { background: rgba(16, 185, 129, 0.24); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.55); }
+
+        .off-day-notice {
+            margin: auto 0;
+            padding: 8px 6px;
+            border-radius: 8px;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(71, 85, 105, 0.45);
+            text-align: center;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #cbd5e1;
+            line-height: 1.35;
+        }
+
+        /* =========================================================
+           CONTROLES, FILTROS E TABELA DE CHECAGEM
+           ========================================================= */
+        .controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; flex-wrap: wrap; }
         .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-        .tab-btn { padding: 10px 18px; border: 1px solid var(--border); background: var(--primary); color: var(--text-muted); cursor: pointer; border-radius: 6px; font-weight: 600; font-size: 14px; transition: 0.2s; }
-        .tab-btn:hover { background: var(--primary-hover); color: var(--text); }
-        .tab-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
-        .tab-btn[data-group="ARQUIVADOS"].active { background: var(--archive); border-color: var(--archive); color: white; }
-        
+        .tab-btn {
+            padding: 10px 18px;
+            border: 1px solid var(--border-bright);
+            background: var(--primary);
+            color: var(--text-soft);
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        .tab-btn:hover { background: var(--primary-hover); color: #ffffff; }
+        .tab-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+        .tab-btn[data-group="ARQUIVADOS"].active { background: var(--archive); border-color: var(--archive); color: #ffffff; }
+
         .filters { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-        .filters select, .filters input { padding: 10px 12px; border: 1px solid var(--border-bright); background: var(--primary); color: var(--text); border-radius: 6px; font-size: 14px; }
+        .filters select, .filters input {
+            padding: 10px 12px;
+            border: 1px solid var(--border-bright);
+            background: var(--primary);
+            color: var(--text);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
         .filters input { width: 240px; }
         .filters input::placeholder { color: var(--text-muted); }
-        
-        .progress-bar { background: rgba(16, 185, 129, 0.08); padding: 10px 16px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; border: 1px solid rgba(16, 185, 129, 0.25); color: var(--success); font-weight: 600; font-size: 14px; }
-        .btn-reset { background: var(--success); color: #042f2e; font-weight: bold; border: none; padding: 6px 14px; border-radius: 5px; cursor: pointer; font-size: 13px; transition: 0.2s; }
-        .btn-reset:hover { opacity: 0.9; }
 
-        .table-wrapper { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); background: var(--primary); }
+        .quick-triage-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .quick-filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+        .qfilter-btn {
+            background: var(--primary);
+            border: 1px solid var(--border-bright);
+            color: var(--text-soft);
+            padding: 7px 13px;
+            border-radius: 7px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .qfilter-btn:hover { color: #ffffff; background: var(--primary-hover); }
+        .qfilter-btn.active { background: rgba(59, 130, 246, 0.24); border-color: var(--accent); color: #bfdbfe; }
+
+        .progress-bar {
+            background: rgba(16, 185, 129, 0.1);
+            padding: 11px 16px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border: 1px solid rgba(16, 185, 129, 0.32);
+            color: #6ee7b7;
+            font-weight: 700;
+            font-size: 14px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .btn-reset {
+            background: var(--success);
+            color: #022c22;
+            font-weight: 800;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+        .btn-reset:hover { filter: brightness(1.06); }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-bright);
+            background: var(--primary);
+            box-shadow: 0 14px 34px rgba(0,0,0,0.4);
+        }
         table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
-        th { background-color: #070c16; color: var(--text-muted); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; }
+        th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        th {
+            background-color: #090f1d;
+            color: var(--text-soft);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
         tr { transition: background-color 0.15s; }
         tr:hover { background-color: var(--primary-hover); }
-        tr.row-checked { background-color: rgba(16, 185, 129, 0.09); }
-        tr.row-checked td { opacity: 0.72; }
-        
-        .check-input { width: 20px; height: 20px; cursor: pointer; accent-color: var(--success); }
-        select.cell-select, .desc-input { padding: 8px 10px; border: 1px solid var(--border-bright); background: var(--input-bg); color: var(--text); border-radius: 5px; width: 100%; font-size: 14px; }
-        .desc-input:focus, select.cell-select:focus { outline: none; border-color: var(--accent); }
-        .desc-input:disabled { opacity: 0.35; cursor: not-allowed; }
-        .server-input { font-weight: bold; text-align: center; cursor: pointer; user-select: none; }
-        
-        /* Badges na tabela principal */
-        .age-badge { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 10px; margin-left: 8px; font-weight: bold; vertical-align: middle; }
-        .age-today { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
-        .age-warn { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
-        .age-crit { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+        tr.row-checked { background-color: rgba(16, 185, 129, 0.08); }
+        tr.row-checked td { opacity: 0.78; }
 
-        /* Cores de Estado */
-        .status-ok { background-color: rgba(16, 185, 129, 0.15) !important; color: #34d399 !important; font-weight: bold; border-color: #10b981 !important; }
-        .status-def { background-color: rgba(239, 68, 68, 0.18) !important; color: #f87171 !important; font-weight: bold; border-color: #ef4444 !important; }
-        .status-des { background-color: rgba(100, 116, 139, 0.2) !important; color: #cbd5e1 !important; font-weight: bold; border-color: #64748b !important; }
-        
+        .check-input { width: 20px; height: 20px; cursor: pointer; accent-color: var(--success); }
+
+        select.cell-select, .desc-input {
+            padding: 9px 11px;
+            border: 1px solid var(--border-bright);
+            background-color: var(--input-bg);
+            color: var(--text);
+            border-radius: 7px;
+            width: 100%;
+            font-size: 13.5px;
+        }
+        .desc-input::placeholder { color: var(--text-muted); }
+        .desc-input:focus, select.cell-select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(59,130,246,0.22); }
+        .desc-input:disabled { opacity: 0.42; cursor: not-allowed; }
+        .desc-input.missing-desc { border-color: var(--warning); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35); }
+        .server-input { font-weight: 800; text-align: center; cursor: pointer; user-select: none; color: #f8fafc; }
+
+        /* CORES DE ESTADO NO SELETOR (ALTO CONTRASTE) */
+        .status-ok {
+            background-color: #06281e !important;
+            color: #6ee7b7 !important;
+            font-weight: 700;
+            border-color: #10b981 !important;
+        }
+        .status-def {
+            background-color: #2f0d12 !important;
+            color: #fca5a5 !important;
+            font-weight: 700;
+            border-color: #ef4444 !important;
+        }
+        .status-dvr {
+            background-color: #2e1507 !important;
+            color: #fdba74 !important;
+            font-weight: 700;
+            border-color: #f97316 !important;
+        }
+        .status-sem-imagem {
+            background-color: #2c1e06 !important;
+            color: #fde68a !important;
+            font-weight: 700;
+            border-color: #f59e0b !important;
+        }
+        .status-offline {
+            background-color: #210e36 !important;
+            color: #e9d5ff !important;
+            font-weight: 700;
+            border-color: #a855f7 !important;
+        }
+        .status-des {
+            background-color: #161e2e !important;
+            color: #cbd5e1 !important;
+            font-weight: 700;
+            border-color: #64748b !important;
+        }
+
+        /* BADGES NA TABELA PRINCIPAL */
+        .condo-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: #f8fafc; }
+        .age-badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 700; }
+        .age-today { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+        .age-warn { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); }
+        .age-crit { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
+        .recur-badge { background: rgba(168, 85, 247, 0.2); color: #e9d5ff; border: 1px solid rgba(168, 85, 247, 0.45); font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 700; }
+        .note-btn { background: rgba(56, 189, 248, 0.16); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.45); font-size: 11px; padding: 2px 8px; border-radius: 6px; cursor: pointer; font-weight: 700; }
+        .note-btn:hover { background: rgba(56, 189, 248, 0.28); color: #ffffff; }
+        .condo-tech-note { display: none; margin-top: 6px; background: rgba(56, 189, 248, 0.1); border-left: 3px solid #38bdf8; padding: 6px 10px; border-radius: 4px; font-size: 12px; color: #e0f2fe; }
+        .condo-tech-note.show { display: block; }
+        .audit-meta { font-size: 11px; color: var(--text-muted); margin-top: 5px; }
+
         /* SEÇÃO DO RELATÓRIO EXECUTIVO */
-        .report-section { margin-top: 30px; background: var(--primary); padding: 22px; border-radius: 10px; border: 1px solid var(--border); }
-        .report-header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+        .report-section {
+            margin-top: 28px;
+            background: var(--primary);
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid var(--border-bright);
+        }
+        .report-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
         .report-header-bar h3 { font-size: 18px; color: var(--text); }
         .report-options { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-        .report-options label { font-size: 12px; color: var(--text-muted); display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
-        .report-options select { padding: 7px 10px; border-radius: 6px; border: 1px solid var(--border-bright); background: var(--input-bg); color: var(--text); font-size: 13px; cursor: pointer; }
+        .report-options label { font-size: 12px; color: var(--text-soft); display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+        .report-options select { padding: 8px 11px; border-radius: 7px; font-size: 13px; cursor: pointer; }
 
-        .subject-preview-box { background: var(--input-bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .subject-text { font-family: monospace; font-size: 13px; color: #38bdf8; word-break: break-all; }
+        .subject-preview-box {
+            background: var(--input-bg);
+            border: 1px solid var(--border-bright);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .subject-text { font-family: monospace; font-size: 13px; color: #7dd3fc; word-break: break-all; }
 
-        /* Palco de Pré-visualização do E-mail */
-        .preview-wrapper { background: #e2e8f0; border-radius: 8px; padding: 18px; overflow-x: auto; border: 1px solid var(--border-bright); min-height: 140px; }
-        .preview-empty { color: #475569; text-align: center; padding: 35px 15px; font-size: 14px; font-weight: 500; }
-        
+        .preview-wrapper {
+            background: #e2e8f0;
+            border-radius: 10px;
+            padding: 18px;
+            overflow-x: auto;
+            border: 1px solid var(--border-bright);
+            min-height: 140px;
+        }
+        .preview-empty { color: #334155; text-align: center; padding: 35px 15px; font-size: 14px; font-weight: 600; }
+
         .btn-group { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-        .btn-action { padding: 10px 16px; border: none; background: var(--accent); color: white; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px; }
-        .btn-action:hover { opacity: 0.88; transform: translateY(-1px); }
-        .btn-success { background: var(--success); color: #042f2e; font-weight: 700; }
-        .btn-purple { background: #6366f1; }
-        .btn-amber { background: #d97706; }
-        .btn-danger { background: var(--danger); }
+        .btn-action {
+            padding: 10px 16px;
+            border: none;
+            background: var(--accent);
+            color: #ffffff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-action:hover { opacity: 0.92; transform: translateY(-1px); }
+        .btn-success { background: var(--success); color: #022c22; font-weight: 800; }
+        .btn-purple { background: #6366f1; color: #ffffff; }
+        .btn-amber { background: #d97706; color: #ffffff; }
+        .btn-danger { background: var(--danger); color: #ffffff; }
 
-        .snapshot-info { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+        .snapshot-info { font-size: 12.5px; color: var(--text-soft); margin-top: 12px; }
 
-        /* Toast Flutuante */
-        .toast { position: fixed; bottom: 24px; right: 24px; background: #10b981; color: #042f2e; padding: 12px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.6); opacity: 0; transform: translateY(10px); transition: all 0.25s; pointer-events: none; z-index: 9999; }
+        /* TOAST FLUTUANTE */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #10b981;
+            color: #022c22;
+            padding: 12px 20px;
+            border-radius: 9px;
+            font-weight: 800;
+            font-size: 14px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.65);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.25s;
+            pointer-events: none;
+            z-index: 9999;
+        }
         .toast.show { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 960px) {
+            .calendar-sheet { overflow-x: auto; }
+            .weekday-header-grid, .month-matrix-grid { min-width: 840px; }
+        }
     </style>
 </head>
 <body>
@@ -144,31 +838,151 @@
             <div class="header-title-area">
                 <h1>Central de Controle de Câmeras</h1>
                 <div class="header-actions">
-                    <div id="connection-status" style="font-size: 13px; color: var(--success); font-weight: 600;">🟢 Sincronização Ativa</div>
+                    <div id="connection-status" style="font-size: 13px; color: #6ee7b7; font-weight: 700;">🟢 Sincronização Ativa</div>
+                    <button class="btn-admin-toggle" id="btn-toggle-admin" title="Configurações avançadas da escala (opcional)">⚙️ Modo Admin</button>
                     <button class="btn-logout" id="btn-sair">Sair do Sistema</button>
                 </div>
             </div>
             <div class="dashboard">
-                <div class="stat-card"><small>Ativos</small><span id="count-total" style="color: var(--text);">0</span></div>
-                <div class="stat-card" style="color: var(--success);"><small>OK</small><span id="count-ok">0</span></div>
-                <div class="stat-card" style="color: var(--danger);"><small>Defeito</small><span id="count-def">0</span></div>
+                <div class="stat-card"><small>Ativos</small><span id="count-total" style="color: #f8fafc;">0</span></div>
+                <div class="stat-card"><small style="color: #6ee7b7;">OK</small><span id="count-ok" style="color: #34d399;">0</span></div>
+                <div class="stat-card"><small style="color: #fca5a5;">Ocorrências</small><span id="count-def" style="color: #f87171;">0</span></div>
             </div>
         </header>
 
+        <!-- CARD RETRÁTIL: CALENDÁRIO AUTOMÁTICO DAS CÂMERAS (INICIA FECHADO) -->
+        <section class="calendar-card" id="calendar-accordion-card">
+            <div class="calendar-card-bar" id="calendar-card-trigger" role="button" tabindex="0" aria-expanded="false">
+                <div class="card-title-group">
+                    <div class="card-icon-box">📅</div>
+                    <div class="card-title-text">
+                        <h2>
+                            Calendário Automático das Câmeras
+                            <span class="month-pill-tag" id="header-month-pill">Dezembro / 2026</span>
+                        </h2>
+                        <div class="card-subtitle">
+                            <span id="today-status-pill" class="today-inline-pill">Carregando escala de hoje...</span>
+                            <span>• Clique para expandir a agenda (Dom → Sáb)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-actions-group">
+                    <select id="cal-month-select" aria-label="Selecionar Mês"></select>
+                    <button type="button" class="btn-cal-jump" id="btn-jump-today-group" style="display:none;">Abrir Grupo de Hoje</button>
+                    <button type="button" class="btn-cal-download" id="btn-export-calendar-png">⬇️ Baixar Calendário</button>
+                    <button type="button" class="btn-toggle-cal" id="btn-toggle-cal-label">
+                        <span id="toggle-cal-text">Abrir Calendário</span>
+                        <span class="chevron-icon">▼</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="calendar-collapse-wrapper">
+                <div class="calendar-collapse-inner">
+                    <div class="calendar-body-pad">
+
+                        <!-- PAINEL ADMINISTRADOR (OCULTO POR PADRÃO — PREPARADO PARA AJUSTES FUTUROS) -->
+                        <div class="admin-drawer" id="admin-drawer">
+                            <h4>⚙️ Painel Administrador (Opcional — Ajuste de Regra Base ou Exceção de Dia)</h4>
+                            <div class="admin-controls">
+                                <label>
+                                    Plantão Inicial (1º dia útil do mês)
+                                    <select id="admin-start-shift">
+                                        <option value="Thiago">Thiago</option>
+                                        <option value="Kayury">Kayury</option>
+                                    </select>
+                                </label>
+                                <label>
+                                    Grupo Inicial (1º dia útil do mês)
+                                    <select id="admin-start-group">
+                                        <option value="A">Grupo A</option>
+                                        <option value="B">Grupo B</option>
+                                        <option value="C">Grupo C</option>
+                                    </select>
+                                </label>
+                                <label>
+                                    Ajustar Dia Específico
+                                    <input type="number" id="admin-override-day" min="1" max="31" placeholder="Dia (1-31)" style="width: 110px;">
+                                </label>
+                                <label>
+                                    Plantão do Dia
+                                    <select id="admin-override-shift">
+                                        <option value="">Manter automático</option>
+                                        <option value="Thiago">Thiago</option>
+                                        <option value="Kayury">Kayury</option>
+                                    </select>
+                                </label>
+                                <label>
+                                    Grupo do Dia
+                                    <select id="admin-override-group">
+                                        <option value="">Manter automático</option>
+                                        <option value="A">Grupo A</option>
+                                        <option value="B">Grupo B</option>
+                                        <option value="C">Grupo C</option>
+                                    </select>
+                                </label>
+                                <button type="button" class="btn-action" id="btn-save-admin-rule" style="padding: 8px 13px; font-size: 12px;">💾 Salvar Ajuste</button>
+                                <button type="button" class="btn-logout" id="btn-reset-admin-rule">↺ Voltar 100% Automático</button>
+                            </div>
+                        </div>
+
+                        <!-- GRADE MENSAL TRADICIONAL (DOMINGO A SÁBADO) -->
+                        <div class="calendar-sheet">
+                            <div class="cal-sheet-header">
+                                <h3 id="calendar-month-title">Calendário das Câmeras — Dezembro / 2026</h3>
+                                <div class="cal-legend">
+                                    <span class="legend-item"><span class="dot-a"></span>Grupo A</span>
+                                    <span class="legend-item"><span class="dot-b"></span>Grupo B</span>
+                                    <span class="legend-item"><span class="dot-c"></span>Grupo C</span>
+                                    <span class="legend-item"><span class="dot-off"></span>Sex/Sáb/Dom: Sem verificação</span>
+                                </div>
+                            </div>
+
+                            <div class="weekday-header-grid">
+                                <div class="weekday-col-title is-off-col">Domingo</div>
+                                <div class="weekday-col-title">Segunda</div>
+                                <div class="weekday-col-title">Terça</div>
+                                <div class="weekday-col-title">Quarta</div>
+                                <div class="weekday-col-title">Quinta</div>
+                                <div class="weekday-col-title is-off-col">Sexta</div>
+                                <div class="weekday-col-title is-off-col">Sábado</div>
+                            </div>
+
+                            <div class="month-matrix-grid" id="calendar-grid"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABAS E FILTROS -->
         <div class="controls">
             <div class="tabs" id="tabs">
                 <button class="tab-btn active" data-group="A">Grupo A</button>
                 <button class="tab-btn" data-group="B">Grupo B</button>
                 <button class="tab-btn" data-group="C">Grupo C</button>
-                <button class="tab-btn" data-group="ARQUIVADOS" style="margin-left: 10px;">📥 Arquivados</button>
+                <button class="tab-btn" data-group="ARQUIVADOS" style="margin-left: 8px;">📥 Arquivados</button>
             </div>
             <div class="filters">
-                <select id="filter-server">
+                <select id="filter-server" aria-label="Filtrar por Servidor">
                     <option value="ALL">Todos Servidores</option>
                     <option value="INTEL">INTEL</option>
                     <option value="HIK">HIK</option>
                 </select>
                 <input type="text" id="search" placeholder="Pesquisar condomínio...">
+            </div>
+        </div>
+
+        <div class="quick-triage-bar">
+            <div class="quick-filter-group" id="quick-filter-group">
+                <button class="qfilter-btn active" data-qfilter="ALL">Todos</button>
+                <button class="qfilter-btn" data-qfilter="DEF">Apenas com Ocorrência</button>
+                <button class="qfilter-btn" data-qfilter="UNCHECKED">Não Vistos Ainda</button>
+            </div>
+            <div style="font-size: 12px; color: var(--text-soft);">
+                Duplo clique em <strong>INTEL / HIK</strong> para alternar servidor • Clique em <strong>ℹ️ Obs</strong> quando disponível
             </div>
         </div>
 
@@ -183,9 +997,9 @@
                     <tr>
                         <th style="width: 55px; text-align: center;">Visto</th>
                         <th>Condomínio</th>
-                        <th style="width: 145px;">Estado</th>
+                        <th style="width: 215px;">Estado</th>
                         <th style="width: 115px; text-align: center;">Servidor ⮂</th>
-                        <th>Descrição do Defeito</th>
+                        <th>Descrição / Câmeras Afetadas</th>
                     </tr>
                 </thead>
                 <tbody id="table-body"></tbody>
@@ -207,7 +1021,7 @@
                     <label>
                         🔍 Modo Triagem
                         <select id="report-triage">
-                            <option value="ALL">Todos os Defeitos</option>
+                            <option value="ALL">Todas as Ocorrências</option>
                             <option value="TODAY">Apenas Novos de Hoje (★)</option>
                             <option value="CRITICAL">Apenas Reincidentes (+1 dia)</option>
                         </select>
@@ -215,7 +1029,6 @@
                 </div>
             </div>
 
-            <!-- Barra do Assunto Padronizado -->
             <div class="subject-preview-box" id="subject-box" style="display: none;">
                 <div>
                     <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: bold; display: block;">Assunto Sugerido para o Zimbra:</span>
@@ -224,7 +1037,6 @@
                 <button class="btn-action btn-purple" id="btn-copy-subject" style="padding: 7px 12px; font-size: 12px;">🏷️ Copiar Assunto</button>
             </div>
 
-            <!-- Pré-visualização Real da Tabela -->
             <div class="preview-wrapper" id="report-preview-container">
                 <div class="preview-empty">Clique em <strong>"Gerar Relatório"</strong> abaixo para montar a tabela executiva deste grupo.</div>
             </div>
@@ -267,18 +1079,122 @@
 
         let cameraData = [];
         let lastSnapshots = {};
+        let scheduleConfig = {
+            baseYear: 2026,
+            baseMonth: 11, // Dezembro (0-indexed: 11)
+            startShift: 'Thiago',
+            startGroup: 'A',
+            overrides: {} // key "YYYY-MM-DD" -> { shift, group }
+        };
+
         let currentGroup = 'A';
+        let currentQuickFilter = 'ALL';
+        let currentUserLabel = 'Operador CCC';
         let unsubscribeSnapshot = null;
         let currentReportState = null;
+        const expandedNotesIds = new Set();
+
+        const SHIFTS_ORDER = ['Thiago', 'Kayury'];
+        const GROUPS_CYCLE = ['A', 'B', 'C'];
+
+        // Estados disponíveis no seletor (compatível com registros antigos 'DEF' e 'DES')
+        const FAULT_STATUS_CODES = new Set(['DEF', 'Defeito', 'DVR fora', 'Sem imagens', 'Offline sem conexão']);
+
+        const STATUS_CATALOG = [
+            { value: 'OK', label: 'OK', css: 'status-ok', isFault: false, isArchived: false },
+            { value: 'DEF', label: 'Defeito', css: 'status-def', isFault: true, isArchived: false },
+            { value: 'DVR fora', label: 'DVR fora', css: 'status-dvr', isFault: true, isArchived: false },
+            { value: 'Sem imagens', label: 'Sem imagens', css: 'status-sem-imagem', isFault: true, isArchived: false },
+            { value: 'Offline sem conexão', label: 'Offline sem conexão', css: 'status-offline', isFault: true, isArchived: false },
+            { value: 'DES', label: 'Desativado', css: 'status-des', isFault: false, isArchived: true }
+        ];
+
+        function normalizeStatusValue(rawStatus) {
+            if (rawStatus === 'Defeito') return 'DEF';
+            if (rawStatus === 'Desativado') return 'DES';
+            return rawStatus || 'OK';
+        }
+
+        function isFaultStatus(status) {
+            return FAULT_STATUS_CODES.has(status);
+        }
+
+        function getStatusMeta(rawStatus) {
+            const norm = normalizeStatusValue(rawStatus);
+            return STATUS_CATALOG.find(s => s.value === norm) || STATUS_CATALOG[0];
+        }
 
         function mostrarToast(msg, isError = false) {
             const t = document.getElementById('toast');
             t.innerText = msg;
             t.style.background = isError ? '#ef4444' : '#10b981';
-            t.style.color = isError ? '#ffffff' : '#042f2e';
+            t.style.color = isError ? '#ffffff' : '#022c22';
             t.classList.add('show');
             setTimeout(() => t.classList.remove('show'), 3500);
         }
+
+        function formatOperatorName(emailOrDisplay) {
+            if (!emailOrDisplay) return 'Operador CCC';
+            const prefix = emailOrDisplay.split('@')[0];
+            return prefix.charAt(0).toUpperCase() + prefix.slice(1);
+        }
+
+        function formatNowShort() {
+            const now = new Date();
+            return now.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' às ' +
+                   now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function getCurrentMonthKey() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        }
+
+        function getMonthlyIncidentCount(item) {
+            const mKey = getCurrentMonthKey();
+            if (!item.monthlyStats || item.monthlyStats.monthKey !== mKey) {
+                return 0;
+            }
+            return item.monthlyStats.count || 0;
+        }
+
+        function registerMonthlyIncident(item) {
+            const mKey = getCurrentMonthKey();
+            if (!item.monthlyStats || item.monthlyStats.monthKey !== mKey) {
+                item.monthlyStats = { monthKey: mKey, count: 1 };
+            } else {
+                item.monthlyStats.count = (item.monthlyStats.count || 0) + 1;
+            }
+        }
+
+        function stampAudit(item) {
+            item.lastEditedBy = currentUserLabel;
+            item.lastEditedAt = formatNowShort();
+        }
+
+        // --- CONTROLE DE ABRIR/FECHAR O CARD DO CALENDÁRIO ---
+        const calendarCard = document.getElementById('calendar-accordion-card');
+        const calendarTrigger = document.getElementById('calendar-card-trigger');
+        const toggleCalText = document.getElementById('toggle-cal-text');
+
+        function setCalendarCardOpen(openState) {
+            calendarCard.classList.toggle('is-open', openState);
+            calendarTrigger.setAttribute('aria-expanded', String(openState));
+            toggleCalText.innerText = openState ? 'Recolher Calendário' : 'Abrir Calendário';
+        }
+
+        calendarTrigger.addEventListener('click', (e) => {
+            if (e.target.closest('select') || e.target.closest('#btn-export-calendar-png') || e.target.closest('#btn-jump-today-group')) return;
+            setCalendarCardOpen(!calendarCard.classList.contains('is-open'));
+        });
+
+        calendarTrigger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                if (e.target.closest('select') || e.target.closest('#btn-export-calendar-png') || e.target.closest('#btn-jump-today-group')) return;
+                e.preventDefault();
+                setCalendarCardOpen(!calendarCard.classList.contains('is-open'));
+            }
+        });
 
         // --- SISTEMA DE LOGIN ---
         const loginContainer = document.getElementById('login-container');
@@ -287,8 +1203,10 @@
 
         onAuthStateChanged(auth, (user) => {
             if (user) {
+                currentUserLabel = user.displayName || formatOperatorName(user.email);
                 loginContainer.style.display = 'none';
                 appContainer.style.display = 'block';
+                popularSeletorMeses();
                 iniciarSincronizacao();
                 verificarRelatorioSalvo();
             } else {
@@ -325,6 +1243,373 @@
             return diff < 0 ? 0 : diff;
         }
 
+        // --- LÓGICA AUTOMÁTICA DO CALENDÁRIO TRADICIONAL (DOMINGO A SÁBADO) ---
+        function formatDateKey(year, monthIndex, day) {
+            return `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        }
+
+        // Dias sem verificação: Domingo (0), Sexta (5) e Sábado (6)
+        function isNoVerificationDay(dayOfWeek) {
+            return dayOfWeek === 0 || dayOfWeek === 5 || dayOfWeek === 6;
+        }
+
+        function buildMonthSchedule(year, monthIndex) {
+            const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+            const firstWeekday = new Date(year, monthIndex, 1).getDay(); // 0 = Domingo ... 6 = Sábado
+            const monthName = new Date(year, monthIndex, 1).toLocaleDateString('pt-BR', { month: 'long' });
+            const monthTitle = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+
+            // Conta quantos dias úteis de checagem (Seg-Qui) existem desde a data base até o dia 1 deste mês
+            const baseStart = new Date(scheduleConfig.baseYear || 2026, scheduleConfig.baseMonth ?? 11, 1);
+            const monthStart = new Date(year, monthIndex, 1);
+
+            let activeOffset = 0;
+            if (monthStart >= baseStart) {
+                const cursor = new Date(baseStart);
+                while (cursor < monthStart) {
+                    if (!isNoVerificationDay(cursor.getDay())) activeOffset++;
+                    cursor.setDate(cursor.getDate() + 1);
+                }
+            } else {
+                const cursor = new Date(monthStart);
+                while (cursor < baseStart) {
+                    if (!isNoVerificationDay(cursor.getDay())) activeOffset--;
+                    cursor.setDate(cursor.getDate() + 1);
+                }
+            }
+
+            const startShiftIdx = Math.max(0, SHIFTS_ORDER.indexOf(scheduleConfig.startShift || 'Thiago'));
+            const startGroupIdx = Math.max(0, GROUPS_CYCLE.indexOf(scheduleConfig.startGroup || 'A'));
+
+            const list = [];
+            let monthCheckIdx = 0;
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateObj = new Date(year, monthIndex, d);
+                const dow = dateObj.getDay();
+                const noCheck = isNoVerificationDay(dow);
+                const key = formatDateKey(year, monthIndex, d);
+                const dateLabel = `${String(d).padStart(2, '0')}/${String(monthIndex + 1).padStart(2, '0')}/${year}`;
+
+                if (noCheck) {
+                    list.push({
+                        day: d,
+                        key,
+                        dayOfWeek: dow,
+                        noCheck: true,
+                        dateLabel
+                    });
+                } else {
+                    const totalCheckNumber = activeOffset + monthCheckIdx;
+                    monthCheckIdx++;
+
+                    const mod2 = ((totalCheckNumber % 2) + 2) % 2;
+                    const mod3 = ((totalCheckNumber % 3) + 3) % 3;
+
+                    let shift = SHIFTS_ORDER[(startShiftIdx + mod2) % SHIFTS_ORDER.length];
+                    let group = GROUPS_CYCLE[(startGroupIdx + mod3) % GROUPS_CYCLE.length];
+                    let isManual = false;
+
+                    const ov = scheduleConfig.overrides && scheduleConfig.overrides[key];
+                    if (ov) {
+                        if (ov.shift) { shift = ov.shift; isManual = true; }
+                        if (ov.group) { group = ov.group; isManual = true; }
+                    }
+
+                    list.push({
+                        day: d,
+                        key,
+                        dayOfWeek: dow,
+                        noCheck: false,
+                        dateLabel,
+                        shift,
+                        group,
+                        isManual
+                    });
+                }
+            }
+
+            return { year, monthIndex, monthTitle, firstWeekday, list };
+        }
+
+        function popularSeletorMeses() {
+            const select = document.getElementById('cal-month-select');
+            if (select.options.length > 0) return;
+            const now = new Date();
+            const baseYear = now.getFullYear();
+            const baseMonth = now.getMonth();
+
+            for (let offset = -1; offset <= 5; offset++) {
+                const d = new Date(baseYear, baseMonth + offset, 1);
+                const val = `${d.getFullYear()}-${d.getMonth()}`;
+                const mName = d.toLocaleDateString('pt-BR', { month: 'long' });
+                const label = `${mName.charAt(0).toUpperCase() + mName.slice(1)} / ${d.getFullYear()}`;
+                const opt = document.createElement('option');
+                opt.value = val;
+                opt.textContent = label;
+                if (offset === 0) opt.selected = true;
+                select.appendChild(opt);
+            }
+        }
+
+        function renderCalendarAndBanner() {
+            const now = new Date();
+            const todayKey = formatDateKey(now.getFullYear(), now.getMonth(), now.getDate());
+            const todayMonthData = buildMonthSchedule(now.getFullYear(), now.getMonth());
+            const todayInfo = todayMonthData.list.find(x => x.key === todayKey);
+
+            const statusPill = document.getElementById('today-status-pill');
+            const jumpBtn = document.getElementById('btn-jump-today-group');
+
+            if (todayInfo) {
+                if (todayInfo.noCheck) {
+                    statusPill.className = 'today-inline-pill is-off';
+                    statusPill.innerText = `Hoje (${todayInfo.dateLabel}): Não é necessário verificação das câmeras`;
+                    jumpBtn.style.display = 'none';
+                } else {
+                    statusPill.className = 'today-inline-pill';
+                    statusPill.innerHTML = `Hoje (${todayInfo.dateLabel}): Plantão <strong>${todayInfo.shift}</strong> • <strong>Grupo ${todayInfo.group}</strong>`;
+                    jumpBtn.style.display = 'inline-block';
+                    jumpBtn.innerText = `Abrir Grupo ${todayInfo.group}`;
+                    jumpBtn.dataset.targetGroup = todayInfo.group;
+                }
+            }
+
+            const select = document.getElementById('cal-month-select');
+            if (!select.value) return;
+            const [selYearStr, selMonthStr] = select.value.split('-');
+            const selYear = parseInt(selYearStr, 10);
+            const selMonth = parseInt(selMonthStr, 10);
+
+            const { monthTitle, firstWeekday, list } = buildMonthSchedule(selYear, selMonth);
+            document.getElementById('header-month-pill').innerText = `${monthTitle} / ${selYear}`;
+            document.getElementById('calendar-month-title').innerText = `Calendário das Câmeras — ${monthTitle} / ${selYear}`;
+
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+
+            // Células vazias antes do dia 1 (alinhamento Domingo -> Sábado)
+            for (let emptyStart = 0; emptyStart < firstWeekday; emptyStart++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'day-cell is-empty';
+                grid.appendChild(emptyCell);
+            }
+
+            list.forEach(item => {
+                const isToday = (item.key === todayKey);
+                const cell = document.createElement('div');
+
+                if (item.noCheck) {
+                    cell.className = 'day-cell is-off-day' + (isToday ? ' is-today' : '');
+                    cell.innerHTML = `
+                        <div class="cell-top-row">
+                            <span class="day-number">${String(item.day).padStart(2, '0')}</span>
+                            ${isToday ? `<span class="tag-today">HOJE</span>` : ''}
+                        </div>
+                        <div class="off-day-notice">
+                            Não é necessário verificação das câmeras
+                        </div>
+                        <div style="height: 2px;"></div>
+                    `;
+                } else {
+                    cell.className = 'day-cell' + (isToday ? ' is-today' : '');
+                    cell.innerHTML = `
+                        <div class="cell-top-row">
+                            <span class="day-number">${String(item.day).padStart(2, '0')}</span>
+                            <div>
+                                ${isToday ? `<span class="tag-today">HOJE</span>` : ''}
+                                ${item.isManual ? `<span class="tag-manual">AJUSTE</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="cell-middle">
+                            <div class="shift-name">${item.shift}</div>
+                            <span class="group-badge grp-${item.group}">Grupo ${item.group}</span>
+                        </div>
+                        <div style="height: 2px;"></div>
+                    `;
+                }
+
+                grid.appendChild(cell);
+            });
+
+            // Células vazias ao final para fechar a última linha no Sábado
+            const totalCells = firstWeekday + list.length;
+            const remainder = totalCells % 7;
+            if (remainder !== 0) {
+                for (let emptyEnd = 0; emptyEnd < 7 - remainder; emptyEnd++) {
+                    const emptyCell = document.createElement('div');
+                    emptyCell.className = 'day-cell is-empty';
+                    grid.appendChild(emptyCell);
+                }
+            }
+        }
+
+        // --- EXPORTAÇÃO EM PNG DE ALTA DEFINIÇÃO (DOMINGO A SÁBADO) ---
+        function exportarCalendarioPNG() {
+            const select = document.getElementById('cal-month-select');
+            const [selYearStr, selMonthStr] = (select.value || `${new Date().getFullYear()}-${new Date().getMonth()}`).split('-');
+            const selYear = parseInt(selYearStr, 10);
+            const selMonth = parseInt(selMonthStr, 10);
+            const { monthTitle, firstWeekday, list } = buildMonthSchedule(selYear, selMonth);
+
+            const cols = 7;
+            const totalSlots = firstWeekday + list.length;
+            const rows = Math.ceil(totalSlots / cols);
+
+            const padX = 36;
+            const headerH = 114;
+            const weekdayBarH = 42;
+            const footerH = 44;
+            const cellW = 178;
+            const cellH = 116;
+            const gapX = 10;
+            const gapY = 10;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = padX * 2 + cols * cellW + (cols - 1) * gapX;
+            canvas.height = headerH + weekdayBarH + 10 + rows * cellH + (rows - 1) * gapY + footerH;
+
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#050911';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Cabeçalho superior
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(padX, 22, canvas.width - padX * 2, 74);
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(padX, 22, canvas.width - padX * 2, 74);
+
+            ctx.fillStyle = '#3b82f6';
+            ctx.fillRect(padX, 22, 6, 74);
+
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = 'bold 11.5px Segoe UI, Arial, sans-serif';
+            ctx.fillText('CENTRAL DE COMANDO E CONTROLE • MONITORAMENTO CFTV', padX + 20, 45);
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = 'bold 22px Segoe UI, Arial, sans-serif';
+            ctx.fillText(`Calendário das Câmeras — ${monthTitle} / ${selYear}`, padX + 20, 77);
+
+            // Cabeçalho dos dias da semana (Domingo a Sábado)
+            const weekdays = ['DOMINGO', 'SEGUNDA', 'TERÇA', 'QUARTA', 'QUINTA', 'SEXTA', 'SÁBADO'];
+            for (let c = 0; c < 7; c++) {
+                const wx = padX + c * (cellW + gapX);
+                const wy = headerH;
+                const isOffCol = (c === 0 || c === 5 || c === 6);
+
+                ctx.fillStyle = isOffCol ? '#0b1220' : '#0f172a';
+                ctx.fillRect(wx, wy, cellW, weekdayBarH);
+                ctx.strokeStyle = isOffCol ? '#1e293b' : '#334155';
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(wx, wy, cellW, weekdayBarH);
+
+                ctx.fillStyle = isOffCol ? '#cbd5e1' : '#f8fafc';
+                ctx.font = 'bold 12px Segoe UI, Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(weekdays[c], wx + cellW / 2, wy + 26);
+            }
+            ctx.textAlign = 'left';
+
+            const groupColors = {
+                A: { bg: '#1e3a8a', fg: '#bfdbfe', border: '#3b82f6' },
+                B: { bg: '#78350f', fg: '#fde68a', border: '#f59e0b' },
+                C: { bg: '#064e3b', fg: '#a7f3d0', border: '#10b981' }
+            };
+
+            const now = new Date();
+            const todayKey = formatDateKey(now.getFullYear(), now.getMonth(), now.getDate());
+            const gridTopY = headerH + weekdayBarH + 10;
+
+            for (let slot = 0; slot < rows * 7; slot++) {
+                const r = Math.floor(slot / 7);
+                const c = slot % 7;
+                const x = padX + c * (cellW + gapX);
+                const y = gridTopY + r * (cellH + gapY);
+
+                const dayIndex = slot - firstWeekday;
+                if (dayIndex < 0 || dayIndex >= list.length) {
+                    ctx.fillStyle = '#070c16';
+                    ctx.fillRect(x, y, cellW, cellH);
+                    ctx.strokeStyle = '#1e293b';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(x, y, cellW, cellH);
+                    continue;
+                }
+
+                const item = list[dayIndex];
+                const isToday = item.key === todayKey;
+
+                ctx.fillStyle = isToday ? '#10203d' : (item.noCheck ? '#090f1c' : '#0b1220');
+                ctx.fillRect(x, y, cellW, cellH);
+
+                ctx.strokeStyle = isToday ? '#38bdf8' : (item.noCheck ? '#1e293b' : '#334155');
+                ctx.lineWidth = isToday ? 2.5 : 1.5;
+                ctx.strokeRect(x, y, cellW, cellH);
+
+                // Número do dia
+                ctx.fillStyle = isToday ? '#0284c7' : '#162238';
+                ctx.fillRect(x + 10, y + 10, 28, 24);
+                ctx.fillStyle = '#f8fafc';
+                ctx.font = 'bold 13px Segoe UI, Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(String(item.day).padStart(2, '0'), x + 24, y + 27);
+                ctx.textAlign = 'left';
+
+                if (isToday) {
+                    ctx.fillStyle = '#bae6fd';
+                    ctx.font = 'bold 10px Segoe UI, Arial, sans-serif';
+                    ctx.fillText('HOJE', x + cellW - 42, y + 26);
+                }
+
+                if (item.noCheck) {
+                    ctx.fillStyle = '#111827';
+                    ctx.fillRect(x + 10, y + 44, cellW - 20, 58);
+                    ctx.strokeStyle = '#1e293b';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(x + 10, y + 44, cellW - 20, 58);
+
+                    ctx.fillStyle = '#cbd5e1';
+                    ctx.font = '600 11.5px Segoe UI, Arial, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Não é necessário', x + cellW / 2, y + 68);
+                    ctx.fillText('verificação das câmeras', x + cellW / 2, y + 86);
+                    ctx.textAlign = 'left';
+                } else {
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.font = 'bold 14.5px Segoe UI, Arial, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(item.shift, x + cellW / 2, y + 62);
+
+                    const gStyle = groupColors[item.group] || groupColors.A;
+                    ctx.fillStyle = gStyle.bg;
+                    ctx.fillRect(x + 36, y + 74, cellW - 72, 24);
+                    ctx.strokeStyle = gStyle.border;
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(x + 36, y + 74, cellW - 72, 24);
+
+                    ctx.fillStyle = gStyle.fg;
+                    ctx.font = 'bold 12px Segoe UI, Arial, sans-serif';
+                    ctx.fillText(`Grupo ${item.group}`, x + cellW / 2, y + 90);
+                    ctx.textAlign = 'left';
+                }
+            }
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '12px Segoe UI, Arial, sans-serif';
+            ctx.fillText(
+                'Escala automática CCC • Verificação de Segunda a Quinta • Sexta, Sábado e Domingo: não é necessário verificação das câmeras.',
+                padX,
+                canvas.height - 16
+            );
+
+            const link = document.createElement('a');
+            link.download = `calendario-cameras-${monthTitle.toLowerCase()}-${selYear}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            mostrarToast('📸 Calendário PNG baixado com sucesso!');
+        }
+
         // --- SINCRONIZAÇÃO FIREBASE ---
         function iniciarSincronizacao() {
             unsubscribeSnapshot = onSnapshot(docRef, (snapshot) => {
@@ -332,32 +1617,51 @@
                     const data = snapshot.data();
                     cameraData = data.lista || [];
                     lastSnapshots = data.lastSnapshots || {};
+                    if (data.scheduleConfig) {
+                        scheduleConfig = {
+                            baseYear: data.scheduleConfig.baseYear ?? 2026,
+                            baseMonth: data.scheduleConfig.baseMonth ?? 11,
+                            startShift: data.scheduleConfig.startShift || 'Thiago',
+                            startGroup: data.scheduleConfig.startGroup || 'A',
+                            overrides: data.scheduleConfig.overrides || {}
+                        };
+                    }
 
                     let needsBackfill = false;
                     const nowIso = new Date().toISOString();
                     cameraData.forEach(item => {
-                        if (item.status === 'DEF' && !item.defDate) {
+                        if (isFaultStatus(item.status) && !item.defDate) {
                             item.defDate = nowIso;
                             needsBackfill = true;
                         }
                     });
                     if (needsBackfill) updateFirebase();
 
+                    sincronizarCamposAdmin();
+                    renderCalendarAndBanner();
                     renderTable();
                     atualizarInfoSnapshot();
+                } else {
+                    renderCalendarAndBanner();
                 }
             }, (error) => {
                 console.error("Erro Firebase:", error);
                 document.getElementById('connection-status').innerHTML = "🔴 Erro de Conexão";
-                document.getElementById('connection-status').style.color = "var(--danger)";
+                document.getElementById('connection-status').style.color = "#fca5a5";
             });
+        }
+
+        function sincronizarCamposAdmin() {
+            document.getElementById('admin-start-shift').value = scheduleConfig.startShift || 'Thiago';
+            document.getElementById('admin-start-group').value = scheduleConfig.startGroup || 'A';
         }
 
         async function updateFirebase() {
             try {
                 await setDoc(docRef, {
                     lista: cameraData,
-                    lastSnapshots: lastSnapshots
+                    lastSnapshots: lastSnapshots,
+                    scheduleConfig: scheduleConfig
                 });
             } catch (e) {
                 console.error("Erro ao salvar:", e);
@@ -368,27 +1672,40 @@
         function renderTable() {
             const tbody = document.getElementById('table-body');
             tbody.innerHTML = '';
-            
+
             const searchTerm = document.getElementById('search').value.toLowerCase();
             const serverFilter = document.getElementById('filter-server').value;
-            
+
             let okCount = 0, defCount = 0, activeCount = 0, groupTotal = 0, groupChecked = 0;
 
             let filteredData = cameraData.filter(item => {
-                if (item.status !== 'DES') {
+                const normStatus = normalizeStatusValue(item.status);
+                const isArchived = (normStatus === 'DES');
+                const hasFault = isFaultStatus(normStatus);
+
+                if (!isArchived) {
                     activeCount++;
-                    if (item.status === 'OK') okCount++;
-                    if (item.status === 'DEF') defCount++;
+                    if (normStatus === 'OK') okCount++;
+                    if (hasFault) defCount++;
                 }
-                
-                let matchGroup = (currentGroup === 'ARQUIVADOS') ? (item.status === 'DES') : (item.group === currentGroup && item.status !== 'DES');
+
+                let matchGroup = (currentGroup === 'ARQUIVADOS') ? isArchived : (item.group === currentGroup && !isArchived);
 
                 if (matchGroup) {
                     groupTotal++;
                     if (item.checked) groupChecked++;
                 }
 
-                return matchGroup && item.name.toLowerCase().includes(searchTerm) && (serverFilter === 'ALL' || item.server === serverFilter);
+                let matchQuick = true;
+                if (currentGroup !== 'ARQUIVADOS') {
+                    if (currentQuickFilter === 'DEF') matchQuick = hasFault;
+                    if (currentQuickFilter === 'UNCHECKED') matchQuick = (!item.checked);
+                }
+
+                return matchGroup &&
+                    matchQuick &&
+                    item.name.toLowerCase().includes(searchTerm) &&
+                    (serverFilter === 'ALL' || item.server === serverFilter);
             });
 
             filteredData.sort((a, b) => a.name.localeCompare(b.name));
@@ -404,30 +1721,64 @@
             filteredData.forEach(item => {
                 const tr = document.createElement('tr');
                 if (item.checked) tr.classList.add('row-checked');
-                
-                let statusClass = item.status === 'DEF' ? 'status-def' : (item.status === 'DES' ? 'status-des' : 'status-ok');
-                const descDisabled = (item.status === 'OK' && currentGroup !== 'ARQUIVADOS') ? 'disabled' : '';
 
-                let ageHtml = '';
-                if (item.status === 'DEF') {
+                const normStatus = normalizeStatusValue(item.status);
+                const stMeta = getStatusMeta(normStatus);
+                const descDisabled = (normStatus === 'OK' && currentGroup !== 'ARQUIVADOS') ? 'disabled' : '';
+                const missingDescClass = (normStatus === 'DEF' && (!item.desc || !item.desc.trim())) ? 'missing-desc' : '';
+
+                let badgesHtml = '';
+                if (stMeta.isFault) {
                     const dias = calcularDiasDefeito(item.defDate);
-                    if (dias === 0) ageHtml = `<span class="age-badge age-today">Hoje</span>`;
-                    else if (dias < 4) ageHtml = `<span class="age-badge age-warn">${dias}d</span>`;
-                    else ageHtml = `<span class="age-badge age-crit">🔥 ${dias}d</span>`;
+                    if (dias === 0) badgesHtml += `<span class="age-badge age-today">Hoje</span>`;
+                    else if (dias < 4) badgesHtml += `<span class="age-badge age-warn">${dias}d</span>`;
+                    else badgesHtml += `<span class="age-badge age-crit">▲ ${dias}d</span>`;
                 }
+
+                const monthlyCount = getMonthlyIncidentCount(item);
+                if (monthlyCount > 0) {
+                    badgesHtml += `<span class="recur-badge" title="Ocorrências registradas neste mês">${monthlyCount}x no mês</span>`;
+                }
+
+                if (item.techNote && item.techNote.trim()) {
+                    badgesHtml += `<button type="button" class="note-btn" data-id="${item.id}" data-action="toggle-note" title="Ver observação técnica fixa">ℹ️ Obs</button>`;
+                }
+
+                const noteExpandedClass = expandedNotesIds.has(item.id) ? 'show' : '';
+                const noteBoxHtml = (item.techNote && item.techNote.trim())
+                    ? `<div class="condo-tech-note ${noteExpandedClass}">${item.techNote}</div>`
+                    : '';
+
+                const auditText = (item.lastEditedBy || item.lastEditedAt)
+                    ? `<div class="audit-meta">Última ação: <strong>${item.lastEditedBy || 'Operador'}</strong>${item.lastEditedAt ? ` • ${item.lastEditedAt}` : ''}</div>`
+                    : '';
+
+                const statusOptionsHtml = STATUS_CATALOG.map(opt =>
+                    `<option value="${opt.value}" ${opt.value === normStatus ? 'selected' : ''}>${opt.label}</option>`
+                ).join('');
+
+                const placeholderText = stMeta.isFault
+                    ? 'Ex: Cam 02 - Portão; Cam 05 - Guarita (opcional)'
+                    : (normStatus === 'DES' ? 'Motivo da desativação...' : '');
 
                 tr.innerHTML = `
                     <td style="text-align: center;"><input type="checkbox" class="check-input" ${item.checked ? 'checked' : ''} data-id="${item.id}" data-action="check"></td>
-                    <td><strong>${item.name}</strong>${ageHtml}</td>
                     <td>
-                        <select class="cell-select ${statusClass}" data-id="${item.id}" data-action="status">
-                            <option value="OK" ${item.status === 'OK' ? 'selected' : ''}>OK</option>
-                            <option value="DEF" ${item.status === 'DEF' ? 'selected' : ''}>DEF</option>
-                            <option value="DES" ${item.status === 'DES' ? 'selected' : ''}>Desativado</option>
+                        <div class="condo-title-row">
+                            <strong>${item.name}</strong>${badgesHtml}
+                        </div>
+                        ${noteBoxHtml}
+                    </td>
+                    <td>
+                        <select class="cell-select ${stMeta.css}" data-id="${item.id}" data-action="status">
+                            ${statusOptionsHtml}
                         </select>
                     </td>
                     <td><input type="text" class="desc-input server-input" value="${item.server}" readonly data-id="${item.id}" data-action="server-dbl" title="Duplo clique para alternar INTEL / HIK"></td>
-                    <td><input type="text" class="desc-input" value="${item.desc || ''}" placeholder="${item.status === 'DEF' ? 'Ex: Cam 02 - Portão; Cam 05 - Guarita' : ''}" data-id="${item.id}" data-action="desc" ${descDisabled}></td>
+                    <td>
+                        <input type="text" class="desc-input ${missingDescClass}" value="${item.desc || ''}" placeholder="${placeholderText}" data-id="${item.id}" data-action="desc" ${descDisabled}>
+                        ${auditText}
+                    </td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -437,25 +1788,44 @@
         document.getElementById('table-body').addEventListener('change', (e) => {
             const index = cameraData.findIndex(i => i.id === parseInt(e.target.dataset.id));
             if (index !== -1) {
+                const item = cameraData[index];
                 if (e.target.dataset.action === 'check') {
-                    cameraData[index].checked = e.target.checked;
+                    item.checked = e.target.checked;
+                    stampAudit(item);
                 }
                 if (e.target.dataset.action === 'status') {
                     const novoStatus = e.target.value;
-                    cameraData[index].status = novoStatus;
-                    if (novoStatus === 'DEF') {
-                        if (!cameraData[index].defDate) {
-                            cameraData[index].defDate = new Date().toISOString();
+                    const estavaComFalha = isFaultStatus(item.status);
+                    const agoraComFalha = isFaultStatus(novoStatus);
+
+                    item.status = novoStatus;
+                    if (agoraComFalha) {
+                        if (!item.defDate) {
+                            item.defDate = new Date().toISOString();
+                        }
+                        if (!estavaComFalha) {
+                            registerMonthlyIncident(item);
                         }
                     } else {
-                        delete cameraData[index].defDate;
-                        if (novoStatus === 'OK') cameraData[index].desc = '';
+                        delete item.defDate;
+                        if (novoStatus === 'OK') item.desc = '';
                     }
+                    stampAudit(item);
                 }
                 if (e.target.dataset.action === 'desc') {
-                    cameraData[index].desc = e.target.value;
+                    item.desc = e.target.value;
+                    stampAudit(item);
                 }
                 updateFirebase();
+            }
+        });
+
+        document.getElementById('table-body').addEventListener('click', (e) => {
+            if (e.target.dataset.action === 'toggle-note') {
+                const id = parseInt(e.target.dataset.id, 10);
+                if (expandedNotesIds.has(id)) expandedNotesIds.delete(id);
+                else expandedNotesIds.add(id);
+                renderTable();
             }
         });
 
@@ -464,6 +1834,7 @@
                 const index = cameraData.findIndex(i => i.id === parseInt(e.target.dataset.id));
                 if (index !== -1) {
                     cameraData[index].server = cameraData[index].server === 'HIK' ? 'INTEL' : 'HIK';
+                    stampAudit(cameraData[index]);
                     updateFirebase();
                 }
             }
@@ -471,16 +1842,86 @@
 
         document.getElementById('btn-reset').addEventListener('click', () => {
             if (confirm(`Limpar vistos do GRUPO ${currentGroup}?`)) {
-                cameraData.forEach(d => { if (d.group === currentGroup && d.status !== 'DES') d.checked = false; });
+                cameraData.forEach(d => {
+                    if (d.group === currentGroup && normalizeStatusValue(d.status) !== 'DES') {
+                        d.checked = false;
+                    }
+                });
                 updateFirebase();
             }
+        });
+
+        // --- CONTROLES DO CALENDÁRIO E MODO ADMIN ---
+        document.getElementById('cal-month-select').addEventListener('change', renderCalendarAndBanner);
+        document.getElementById('btn-export-calendar-png').addEventListener('click', exportarCalendarioPNG);
+
+        document.getElementById('btn-toggle-admin').addEventListener('click', () => {
+            setCalendarCardOpen(true);
+            document.getElementById('admin-drawer').classList.toggle('open');
+        });
+
+        document.getElementById('btn-jump-today-group').addEventListener('click', (e) => {
+            const grp = e.target.dataset.targetGroup;
+            if (!grp) return;
+            const targetBtn = document.querySelector(`.tab-btn[data-group="${grp}"]`);
+            if (targetBtn) targetBtn.click();
+            mostrarToast(`📍 Alternado para o Grupo ${grp}`);
+        });
+
+        document.getElementById('btn-save-admin-rule').addEventListener('click', async () => {
+            const [selYearStr, selMonthStr] = (document.getElementById('cal-month-select').value || `${new Date().getFullYear()}-${new Date().getMonth()}`).split('-');
+            const selYear = parseInt(selYearStr, 10);
+            const selMonth = parseInt(selMonthStr, 10);
+
+            scheduleConfig.baseYear = selYear;
+            scheduleConfig.baseMonth = selMonth;
+            scheduleConfig.startShift = document.getElementById('admin-start-shift').value;
+            scheduleConfig.startGroup = document.getElementById('admin-start-group').value;
+
+            const ovDay = parseInt(document.getElementById('admin-override-day').value, 10);
+            const ovShift = document.getElementById('admin-override-shift').value;
+            const ovGroup = document.getElementById('admin-override-group').value;
+
+            if (!isNaN(ovDay) && ovDay >= 1 && ovDay <= 31 && (ovShift || ovGroup)) {
+                const key = formatDateKey(selYear, selMonth, ovDay);
+                const existing = (scheduleConfig.overrides && scheduleConfig.overrides[key]) || {};
+                scheduleConfig.overrides = scheduleConfig.overrides || {};
+                scheduleConfig.overrides[key] = {
+                    shift: ovShift || existing.shift || '',
+                    group: ovGroup || existing.group || ''
+                };
+            }
+
+            await updateFirebase();
+            renderCalendarAndBanner();
+            mostrarToast('⚙️ Configuração de escala salva!');
+        });
+
+        document.getElementById('btn-reset-admin-rule').addEventListener('click', async () => {
+            if (!confirm('Restaurar a escala 100% automática padrão?')) return;
+            scheduleConfig = {
+                baseYear: 2026,
+                baseMonth: 11,
+                startShift: 'Thiago',
+                startGroup: 'A',
+                overrides: {}
+            };
+            document.getElementById('admin-override-day').value = '';
+            document.getElementById('admin-override-shift').value = '';
+            document.getElementById('admin-override-group').value = '';
+            sincronizarCamposAdmin();
+            await updateFirebase();
+            renderCalendarAndBanner();
+            mostrarToast('↺ Escala restaurada para o modo automático padrão.');
         });
 
         // ==========================================================
         // FAXINA AUTOMÁTICA INTELIGENTE NA DESCRIÇÃO
         // ==========================================================
-        function extrairPontosDefeito(texto) {
-            if (!texto || !texto.trim()) return ["Defeito não especificado"];
+        function extrairPontosDefeito(texto, statusLabel) {
+            if (!texto || !texto.trim()) {
+                return statusLabel && statusLabel !== 'Defeito' ? [statusLabel] : ["Defeito não especificado"];
+            }
             let limpo = texto.trim().replace(/^[;/]+|[;/]+$/g, '').trim();
             let partes = limpo.split(/[;/\n]+/)
                 .map(p => p.trim())
@@ -489,13 +1930,11 @@
                     let min = p.toLowerCase();
                     return min.charAt(0).toUpperCase() + min.slice(1);
                 });
-            return partes.length > 0 ? partes : ["Defeito não especificado"];
+            return partes.length > 0 ? partes : [statusLabel || "Defeito não especificado"];
         }
 
         // ==========================================================
         // CONSTRUTOR DO RELATÓRIO EXECUTIVO (100% COMPATÍVEL COM ZIMBRA)
-        // Nota: Usa símbolos Unicode BMP (U+0000 a U+FFFF) na versão HTML
-        // para que o editor do Zimbra nunca converta emojis em \uD83D\uXXXX!
         // ==========================================================
         function construirRelatorio(params) {
             const { group, diaStr, mesStr, anoStr, dataCurta, orientation, triage } = params;
@@ -503,13 +1942,14 @@
             const maxWidth = orientation === 'horizontal' ? '1150px' : '760px';
 
             let allDefGroup = cameraData
-                .filter(d => d.group === group && d.status === 'DEF')
+                .filter(d => d.group === group && isFaultStatus(d.status))
                 .sort((a, b) => a.name.localeCompare(b.name));
 
             let enrichedItems = allDefGroup.map(item => {
                 const dias = calcularDiasDefeito(item.defDate);
-                const pontos = extrairPontosDefeito(item.desc);
-                return { ...item, dias, pontos };
+                const stMeta = getStatusMeta(item.status);
+                const pontos = extrairPontosDefeito(item.desc, stMeta.label);
+                return { ...item, dias, stMeta, pontos };
             });
 
             let filteredItems = enrichedItems;
@@ -546,19 +1986,19 @@
                     .sort((a, b) => a.localeCompare(b));
             }
 
-            const subjectStr = `[CCC • GRUPO ${group}] Relação de Câmeras com Defeito — ${dataCurta} (${totalOcorrencias} ${totalOcorrencias === 1 ? 'local' : 'locais'}${totalCriticos > 0 ? ` | ${totalCriticos} críticos` : ''})`;
+            const subjectStr = `[CCC • GRUPO ${group}] Relação de Câmeras com Ocorrência — ${dataCurta} (${totalOcorrencias} ${totalOcorrencias === 1 ? 'local' : 'locais'}${totalCriticos > 0 ? ` | ${totalCriticos} críticos` : ''})`;
 
             let rowsHtml = '';
             if (filteredItems.length === 0) {
                 rowsHtml = `
                     <tr style="background-color: #ffffff;">
                         <td colspan="4" style="padding: 20px; text-align: center; color: #475569; font-style: italic;">
-                            &#9989; Nenhum equipamento com defeito registrado para este filtro.
+                            &#9989; Nenhuma ocorrência registrada para este filtro.
                         </td>
                     </tr>`;
             } else {
                 filteredItems.forEach((item, idx) => {
-                    const isMassOutage = item.pontos.length >= 4;
+                    const isMassOutage = item.pontos.length >= 4 || item.stMeta.value === 'DVR fora' || item.stMeta.value === 'Offline sem conexão';
                     const rowBg = isMassOutage ? '#fff1f2' : (idx % 2 === 0 ? '#ffffff' : '#f8fafc');
                     const rowBorder = isMassOutage ? '#fecdd3' : '#e2e8f0';
                     const nameColor = isMassOutage ? '#881337' : '#0f172a';
@@ -576,16 +2016,18 @@
                         timeBadge = `<span style="background-color: #fee2e2; color: #991b1b; padding: 3px 9px; border-radius: 12px; font-size: 11px; font-weight: bold; display: inline-block;">&#9650; ${item.dias} dias</span>`;
                     }
 
-                    const massBadge = isMassOutage
-                        ? `<div style="margin-top: 4px;"><span style="font-size: 10px; background-color: #be123c; color: #ffffff; padding: 2px 6px; border-radius: 3px; font-weight: bold; display: inline-block;">&#9888; ${item.pontos.length} CÂMERAS OFF</span></div>`
-                        : '';
+                    const statusTypeTag = item.stMeta.value !== 'DEF'
+                        ? `<div style="margin-top: 4px;"><span style="font-size: 10px; background-color: #1e293b; color: #ffffff; padding: 2px 7px; border-radius: 3px; font-weight: bold; display: inline-block;">${item.stMeta.label.toUpperCase()}</span></div>`
+                        : (item.pontos.length >= 4
+                            ? `<div style="margin-top: 4px;"><span style="font-size: 10px; background-color: #be123c; color: #ffffff; padding: 2px 6px; border-radius: 3px; font-weight: bold; display: inline-block;">&#9888; ${item.pontos.length} CÂMERAS OFF</span></div>`
+                            : '');
 
                     const pontosFormattedHtml = item.pontos.map(p => `• ${p}`).join('<br>');
 
                     rowsHtml += `
                         <tr style="background-color: ${rowBg}; border-bottom: 1px solid ${rowBorder};">
                             <td style="padding: 10px 14px; font-weight: bold; color: ${nameColor}; vertical-align: top;">
-                                ${item.name}${massBadge}
+                                ${item.name}${statusTypeTag}
                             </td>
                             <td style="padding: 10px 10px; text-align: center; vertical-align: top;">${serverBadge}</td>
                             <td style="padding: 10px 10px; text-align: center; vertical-align: top;">${timeBadge}</td>
@@ -617,7 +2059,7 @@
                     &#9632; CENTRAL DE COMANDO E CONTROLE • MONITORAMENTO CFTV${triageBadgeText}
                 </div>
                 <div style="font-size: 19px; font-weight: bold; color: #ffffff;">
-                    Relação de Câmeras com Defeito — Grupo ${group}
+                    Relação de Câmeras com Ocorrência — Grupo ${group}
                 </div>
                 <div style="font-size: 13px; color: #cbd5e1; margin-top: 4px;">
                     &#9703; Data do Relatório: <strong>${dataCabecalho}</strong>
@@ -649,7 +2091,7 @@
                 <th style="padding: 11px 14px; border-bottom: 2px solid #050911; width: 30%;">Condomínio</th>
                 <th style="padding: 11px 10px; border-bottom: 2px solid #050911; width: 10%; text-align: center;">Servidor</th>
                 <th style="padding: 11px 10px; border-bottom: 2px solid #050911; width: 14%; text-align: center;">Tempo / Status</th>
-                <th style="padding: 11px 14px; border-bottom: 2px solid #050911; width: 46%;">Câmeras / Pontos com Defeito</th>
+                <th style="padding: 11px 14px; border-bottom: 2px solid #050911; width: 46%;">Câmeras / Pontos com Ocorrência</th>
             </tr>
         </thead>
         <tbody>
@@ -664,19 +2106,18 @@
     </div>
 </div>`.trim();
 
-            // Versão Texto Puro Estruturado (Para WhatsApp Web - suporta emojis completos)
-            let plainText = `🛡️ *RELAÇÃO DE CÂMERAS COM DEFEITO — GRUPO ${group}*\n`;
+            let plainText = `🛡️ *RELAÇÃO DE CÂMERAS COM OCORRÊNCIA — GRUPO ${group}*\n`;
             plainText += `📅 Data: *${dataCabecalho}* | ⚠️ Total: *${totalOcorrencias}*\n`;
             plainText += `🔵 INTEL: ${totalIntel} | 🟠 HIK: ${totalHik} | 🔥 Críticos (+4d): ${totalCriticos}\n`;
             plainText += `========================================\n\n`;
 
             if (filteredItems.length === 0) {
-                plainText += `✅ Nenhum equipamento com defeito registrado.\n`;
+                plainText += `✅ Nenhuma ocorrência registrada.\n`;
             } else {
                 filteredItems.forEach(item => {
                     const tempoTag = item.dias === 0 ? '🆕 Hoje' : (item.dias < 4 ? `⏳ ${item.dias}d` : `🔥 ${item.dias}d`);
-                    const massTag = item.pontos.length >= 4 ? ` | 🚨 ${item.pontos.length} CÂMERAS OFF` : '';
-                    plainText += `▪ *${item.name}* [${item.server}] (${tempoTag}${massTag})\n`;
+                    const stTag = item.stMeta.value !== 'DEF' ? ` | ${item.stMeta.label.toUpperCase()}` : '';
+                    plainText += `▪ *${item.name}* [${item.server}] (${tempoTag}${stTag})\n`;
                     plainText += `  └─ ${item.pontos.join(' / ')}\n\n`;
                 });
             }
@@ -802,7 +2243,6 @@
                 return;
             }
             const { htmlOutput, plainText } = construirRelatorio(currentReportState);
-            // Sanitiza qualquer caractere fora do BMP (surrogate pairs) antes de enviar ao Zimbra
             const safeHtmlOutput = htmlOutput.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '&#9670;');
             try {
                 const blobHtml = new Blob([safeHtmlOutput], { type: 'text/html' });
@@ -835,7 +2275,7 @@
         document.getElementById('btn-save-snapshot').addEventListener('click', async () => {
             if (currentGroup === 'ARQUIVADOS') return;
             const defItems = cameraData
-                .filter(d => d.group === currentGroup && d.status === 'DEF')
+                .filter(d => d.group === currentGroup && isFaultStatus(d.status))
                 .map(d => ({ id: d.id, name: d.name, desc: d.desc || '' }));
 
             const agora = new Date();
@@ -870,7 +2310,16 @@
                 renderTable();
             });
         });
-        
+
+        document.getElementById('quick-filter-group').addEventListener('click', (e) => {
+            const qf = e.target.dataset.qfilter;
+            if (!qf) return;
+            currentQuickFilter = qf;
+            document.querySelectorAll('.qfilter-btn').forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            renderTable();
+        });
+
         document.getElementById('search').addEventListener('input', renderTable);
         document.getElementById('filter-server').addEventListener('change', renderTable);
     </script>
