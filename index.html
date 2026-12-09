@@ -8,24 +8,24 @@
         /* TEMA ULTRA ESCURO DE ALTO CONTRASTE (AZUL MEIA-NOITE / QUASE PRETO) */
         :root {
             color-scheme: dark;
-            --bg-color: #050911;          /* Fundo principal */
-            --primary: #0b1220;           /* Cartões e tabela */
-            --primary-2: #0f172a;         /* Cabeçalhos secundários */
-            --primary-hover: #131e36;     /* Hover de linhas e botões */
-            --input-bg: #070c16;          /* Campos de entrada */
-            --border: #1e293b;            /* Bordas sutis */
-            --border-bright: #334155;     /* Bordas em destaque */
-            --accent: #3b82f6;            /* Azul vibrante principal */
+            --bg-color: #050911;
+            --primary: #0b1220;
+            --primary-2: #0f172a;
+            --primary-hover: #131e36;
+            --input-bg: #070c16;
+            --border: #1e293b;
+            --border-bright: #334155;
+            --accent: #3b82f6;
             --accent-hover: #2563eb;
-            --success: #10b981;           /* Verde esmeralda */
-            --warning: #f59e0b;           /* Âmbar */
-            --orange: #f97316;            /* Laranja DVR fora */
-            --purple: #a855f7;            /* Roxo Offline */
-            --danger: #ef4444;            /* Vermelho Defeito */
-            --archive: #64748b;           /* Cinza ardósia */
-            --text: #f8fafc;              /* Texto principal de alto contraste */
-            --text-soft: #e2e8f0;         /* Texto secundário nítido */
-            --text-muted: #94a3b8;        /* Legendas */
+            --success: #10b981;
+            --warning: #f59e0b;
+            --orange: #f97316;
+            --purple: #a855f7;
+            --danger: #ef4444;
+            --archive: #64748b;
+            --text: #f8fafc;
+            --text-soft: #e2e8f0;
+            --text-muted: #94a3b8;
         }
 
         * {
@@ -42,7 +42,6 @@
             min-height: 100vh;
         }
 
-        /* GARANTIA DE LEGIBILIDADE EM TODOS OS SELECTS E OPTIONS */
         select, input {
             color-scheme: dark;
             background-color: var(--input-bg);
@@ -222,7 +221,7 @@
         .card-subtitle {
             font-size: 12.5px;
             color: var(--text-soft);
-            margin-top: 3px;
+            margin-top: 4px;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -237,18 +236,18 @@
             padding: 2px 10px;
             border-radius: 999px;
         }
-        .today-inline-pill {
+        .shift-inline-pill {
             background: rgba(16, 185, 129, 0.16);
-            border: 1px solid rgba(16, 185, 129, 0.42);
+            border: 1px solid rgba(16, 185, 129, 0.45);
             color: #6ee7b7;
             font-size: 11.5px;
             font-weight: 700;
-            padding: 2px 10px;
+            padding: 3px 10px;
             border-radius: 999px;
         }
-        .today-inline-pill.is-off {
-            background: rgba(148, 163, 184, 0.14);
-            border-color: rgba(148, 163, 184, 0.38);
+        .shift-inline-pill.is-off {
+            background: rgba(148, 163, 184, 0.15);
+            border-color: rgba(148, 163, 184, 0.4);
             color: #e2e8f0;
         }
 
@@ -342,7 +341,7 @@
             background: #070c16;
         }
 
-        /* ÁREA ADMINISTRADOR (PREPARADA PARA EDIÇÃO FUTURA SEM ALTERAR O AUTOMÁTICO) */
+        /* ÁREA ADMINISTRADOR */
         .admin-drawer {
             display: none;
             background: #0b1220;
@@ -438,7 +437,7 @@
             border: 1px solid var(--border-bright);
             border-radius: 10px;
             padding: 10px;
-            min-height: 112px;
+            min-height: 124px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -471,7 +470,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
         .day-number {
             font-size: 13.5px;
@@ -515,19 +514,23 @@
 
         .cell-middle {
             text-align: center;
-            margin: auto 0;
+            margin: 2px 0;
         }
         .shift-name {
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
             color: #f8fafc;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
+        }
+        .shift-name.muted-leader {
+            color: #cbd5e1;
+            font-weight: 600;
         }
         .group-badge {
             display: inline-block;
-            padding: 3px 11px;
+            padding: 2.5px 10px;
             border-radius: 6px;
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 800;
             letter-spacing: 0.3px;
         }
@@ -536,16 +539,16 @@
         .grp-C { background: rgba(16, 185, 129, 0.24); color: #a7f3d0; border: 1px solid rgba(16, 185, 129, 0.55); }
 
         .off-day-notice {
-            margin: auto 0;
-            padding: 8px 6px;
-            border-radius: 8px;
+            margin-top: 5px;
+            padding: 5px 5px;
+            border-radius: 7px;
             background: rgba(30, 41, 59, 0.5);
             border: 1px solid rgba(71, 85, 105, 0.45);
             text-align: center;
-            font-size: 11.5px;
+            font-size: 10.5px;
             font-weight: 600;
             color: #cbd5e1;
-            line-height: 1.35;
+            line-height: 1.25;
         }
 
         /* =========================================================
@@ -671,7 +674,6 @@
         .desc-input.missing-desc { border-color: var(--warning); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35); }
         .server-input { font-weight: 800; text-align: center; cursor: pointer; user-select: none; color: #f8fafc; }
 
-        /* CORES DE ESTADO NO SELETOR (ALTO CONTRASTE) */
         .status-ok {
             background-color: #06281e !important;
             color: #6ee7b7 !important;
@@ -709,7 +711,6 @@
             border-color: #64748b !important;
         }
 
-        /* BADGES NA TABELA PRINCIPAL */
         .condo-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: #f8fafc; }
         .age-badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 700; }
         .age-today { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
@@ -749,7 +750,7 @@
             background: var(--input-bg);
             border: 1px solid var(--border-bright);
             border-radius: 8px;
-            padding: 10px 14px;
+            padding: 12px 14px;
             margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
@@ -757,7 +758,7 @@
             gap: 10px;
             flex-wrap: wrap;
         }
-        .subject-text { font-family: monospace; font-size: 13px; color: #7dd3fc; word-break: break-all; }
+        .subject-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.5px; font-weight: 600; color: #bae6fd; word-break: break-word; }
 
         .preview-wrapper {
             background: #e2e8f0;
@@ -792,7 +793,6 @@
 
         .snapshot-info { font-size: 12.5px; color: var(--text-soft); margin-top: 12px; }
 
-        /* TOAST FLUTUANTE */
         .toast {
             position: fixed;
             bottom: 24px;
@@ -861,7 +861,7 @@
                             <span class="month-pill-tag" id="header-month-pill">Dezembro / 2026</span>
                         </h2>
                         <div class="card-subtitle">
-                            <span id="today-status-pill" class="today-inline-pill">Carregando escala de hoje...</span>
+                            <span id="shift-status-pill" class="shift-inline-pill">Carregando plantão vigente...</span>
                             <span>• Clique para expandir a agenda (Dom → Sáb)</span>
                         </div>
                     </div>
@@ -869,7 +869,7 @@
 
                 <div class="card-actions-group">
                     <select id="cal-month-select" aria-label="Selecionar Mês"></select>
-                    <button type="button" class="btn-cal-jump" id="btn-jump-today-group" style="display:none;">Abrir Grupo de Hoje</button>
+                    <button type="button" class="btn-cal-jump" id="btn-jump-active-group" style="display:none;">Abrir Grupo do Plantão</button>
                     <button type="button" class="btn-cal-download" id="btn-export-calendar-png">⬇️ Baixar Calendário</button>
                     <button type="button" class="btn-toggle-cal" id="btn-toggle-cal-label">
                         <span id="toggle-cal-text">Abrir Calendário</span>
@@ -882,23 +882,23 @@
                 <div class="calendar-collapse-inner">
                     <div class="calendar-body-pad">
 
-                        <!-- PAINEL ADMINISTRADOR (OCULTO POR PADRÃO — PREPARADO PARA AJUSTES FUTUROS) -->
+                        <!-- PAINEL ADMINISTRADOR -->
                         <div class="admin-drawer" id="admin-drawer">
                             <h4>⚙️ Painel Administrador (Opcional — Ajuste de Regra Base ou Exceção de Dia)</h4>
                             <div class="admin-controls">
                                 <label>
-                                    Plantão Inicial (1º dia útil do mês)
+                                    Plantão Inicial (Dia 1 do mês base)
                                     <select id="admin-start-shift">
                                         <option value="Thiago">Thiago</option>
                                         <option value="Kayury">Kayury</option>
                                     </select>
                                 </label>
                                 <label>
-                                    Grupo Inicial (1º dia útil do mês)
+                                    Grupo Inicial (Dia 1 do mês base)
                                     <select id="admin-start-group">
+                                        <option value="C">Grupo C (Padrão Dez/2026)</option>
                                         <option value="A">Grupo A</option>
                                         <option value="B">Grupo B</option>
-                                        <option value="C">Grupo C</option>
                                     </select>
                                 </label>
                                 <label>
@@ -1031,10 +1031,10 @@
 
             <div class="subject-preview-box" id="subject-box" style="display: none;">
                 <div>
-                    <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: bold; display: block;">Assunto Sugerido para o Zimbra:</span>
+                    <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: bold; display: block;">Assunto Organizado para o Zimbra:</span>
                     <span class="subject-text" id="report-subject-text"></span>
                 </div>
-                <button class="btn-action btn-purple" id="btn-copy-subject" style="padding: 7px 12px; font-size: 12px;">🏷️ Copiar Assunto</button>
+                <button class="btn-action btn-purple" id="btn-copy-subject" style="padding: 8px 13px; font-size: 12px;">🏷️ Copiar Assunto</button>
             </div>
 
             <div class="preview-wrapper" id="report-preview-container">
@@ -1059,9 +1059,6 @@
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
-        // ==========================================
-        // CHAVES DO FIREBASE CONFIGURADAS
-        // ==========================================
         const firebaseConfig = {
             apiKey: "AIzaSyBB1u1pWpE4kdnLSuGsbLWqAtOn3Bo9MRk",
             authDomain: "ccc-controle-cameras.firebaseapp.com",
@@ -1070,7 +1067,6 @@
             messagingSenderId: "989470263859",
             appId: "1:989470263859:web:d1f4c6200e3581d841b146"
         };
-        // ==========================================
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
@@ -1079,12 +1075,14 @@
 
         let cameraData = [];
         let lastSnapshots = {};
+
+        // Base de continuidade idêntica ao calendário oficial (Dia 1 = Thiago, Grupo C)
         let scheduleConfig = {
             baseYear: 2026,
             baseMonth: 11, // Dezembro (0-indexed: 11)
             startShift: 'Thiago',
-            startGroup: 'A',
-            overrides: {} // key "YYYY-MM-DD" -> { shift, group }
+            startGroup: 'C',
+            overrides: {}
         };
 
         let currentGroup = 'A';
@@ -1095,9 +1093,15 @@
         const expandedNotesIds = new Set();
 
         const SHIFTS_ORDER = ['Thiago', 'Kayury'];
-        const GROUPS_CYCLE = ['A', 'B', 'C'];
+        const GROUPS_CYCLE = ['C', 'A', 'B'];
 
-        // Estados disponíveis no seletor (compatível com registros antigos 'DEF' e 'DES')
+        // Estados que preenchem automaticamente a descrição assumindo o estado selecionado
+        const PRESET_STATUS_DESCRIPTIONS = {
+            'DVR fora': 'DVR fora',
+            'Sem imagens': 'Sem imagens',
+            'Offline sem conexão': 'Offline sem conexão'
+        };
+
         const FAULT_STATUS_CODES = new Set(['DEF', 'Defeito', 'DVR fora', 'Sem imagens', 'Offline sem conexão']);
 
         const STATUS_CATALOG = [
@@ -1184,13 +1188,13 @@
         }
 
         calendarTrigger.addEventListener('click', (e) => {
-            if (e.target.closest('select') || e.target.closest('#btn-export-calendar-png') || e.target.closest('#btn-jump-today-group')) return;
+            if (e.target.closest('select') || e.target.closest('#btn-export-calendar-png') || e.target.closest('#btn-jump-active-group')) return;
             setCalendarCardOpen(!calendarCard.classList.contains('is-open'));
         });
 
         calendarTrigger.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
-                if (e.target.closest('select') || e.target.closest('#btn-export-calendar-png') || e.target.closest('#btn-jump-today-group')) return;
+                if (e.target.closest('select') || e.target.closest('#btn-export-calendar-png') || e.target.closest('#btn-jump-active-group')) return;
                 e.preventDefault();
                 setCalendarCardOpen(!calendarCard.classList.contains('is-open'));
             }
@@ -1232,7 +1236,7 @@
 
         document.getElementById('btn-sair').addEventListener('click', () => signOut(auth));
 
-        // --- CÁLCULO DE DIAS EM DEFEITO (REINCIDÊNCIA) ---
+        // --- CÁLCULO DE DIAS EM DEFEITO ---
         function calcularDiasDefeito(defDateIso, refDate = new Date()) {
             if (!defDateIso) return 0;
             const dDef = new Date(defDateIso);
@@ -1243,90 +1247,78 @@
             return diff < 0 ? 0 : diff;
         }
 
-        // --- LÓGICA AUTOMÁTICA DO CALENDÁRIO TRADICIONAL (DOMINGO A SÁBADO) ---
+        // =========================================================
+        // LÓGICA DE CALENDÁRIO + PLANTÃO NOTURNO (18h ÀS 06h)
+        // =========================================================
         function formatDateKey(year, monthIndex, day) {
             return `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
         }
 
-        // Dias sem verificação: Domingo (0), Sexta (5) e Sábado (6)
+        // Dias sem verificação: Sexta (5), Sábado (6) e Domingo (0)
         function isNoVerificationDay(dayOfWeek) {
             return dayOfWeek === 0 || dayOfWeek === 5 || dayOfWeek === 6;
         }
 
+        // Plantão noturno das 18h às 06h: entre 00:00 e 05:59 pertence ao dia anterior
+        function getOperationalDate(now = new Date()) {
+            const opDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            if (now.getHours() < 6) {
+                opDate.setDate(opDate.getDate() - 1);
+            }
+            return opDate;
+        }
+
+        function getDayScheduleInfo(dateObj) {
+            const year = dateObj.getFullYear();
+            const monthIndex = dateObj.getMonth();
+            const day = dateObj.getDate();
+            const dow = dateObj.getDay();
+            const noCheck = isNoVerificationDay(dow);
+            const key = formatDateKey(year, monthIndex, day);
+            const dateLabel = `${String(day).padStart(2, '0')}/${String(monthIndex + 1).padStart(2, '0')}/${year}`;
+
+            // Continuidade diária sem quebrar nos fins de semana
+            const baseStart = new Date(scheduleConfig.baseYear || 2026, scheduleConfig.baseMonth ?? 11, 1);
+            const currentMid = new Date(year, monthIndex, day);
+            const dayDiff = Math.round((currentMid - baseStart) / (1000 * 60 * 60 * 24));
+
+            const startShiftIdx = Math.max(0, SHIFTS_ORDER.indexOf(scheduleConfig.startShift || 'Thiago'));
+            const startGroupIdx = Math.max(0, GROUPS_CYCLE.indexOf(scheduleConfig.startGroup || 'C'));
+
+            const mod2 = ((dayDiff % 2) + 2) % 2;
+            const mod3 = ((dayDiff % 3) + 3) % 3;
+
+            let shift = SHIFTS_ORDER[(startShiftIdx + mod2) % SHIFTS_ORDER.length];
+            let group = GROUPS_CYCLE[(startGroupIdx + mod3) % GROUPS_CYCLE.length];
+            let isManual = false;
+
+            const ov = scheduleConfig.overrides && scheduleConfig.overrides[key];
+            if (ov) {
+                if (ov.shift) { shift = ov.shift; isManual = true; }
+                if (ov.group) { group = ov.group; isManual = true; }
+            }
+
+            return {
+                day,
+                key,
+                dayOfWeek: dow,
+                noCheck,
+                dateLabel,
+                shift,
+                group,
+                isManual
+            };
+        }
+
         function buildMonthSchedule(year, monthIndex) {
             const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
-            const firstWeekday = new Date(year, monthIndex, 1).getDay(); // 0 = Domingo ... 6 = Sábado
+            const firstWeekday = new Date(year, monthIndex, 1).getDay();
             const monthName = new Date(year, monthIndex, 1).toLocaleDateString('pt-BR', { month: 'long' });
             const monthTitle = monthName.charAt(0).toUpperCase() + monthName.slice(1);
 
-            // Conta quantos dias úteis de checagem (Seg-Qui) existem desde a data base até o dia 1 deste mês
-            const baseStart = new Date(scheduleConfig.baseYear || 2026, scheduleConfig.baseMonth ?? 11, 1);
-            const monthStart = new Date(year, monthIndex, 1);
-
-            let activeOffset = 0;
-            if (monthStart >= baseStart) {
-                const cursor = new Date(baseStart);
-                while (cursor < monthStart) {
-                    if (!isNoVerificationDay(cursor.getDay())) activeOffset++;
-                    cursor.setDate(cursor.getDate() + 1);
-                }
-            } else {
-                const cursor = new Date(monthStart);
-                while (cursor < baseStart) {
-                    if (!isNoVerificationDay(cursor.getDay())) activeOffset--;
-                    cursor.setDate(cursor.getDate() + 1);
-                }
-            }
-
-            const startShiftIdx = Math.max(0, SHIFTS_ORDER.indexOf(scheduleConfig.startShift || 'Thiago'));
-            const startGroupIdx = Math.max(0, GROUPS_CYCLE.indexOf(scheduleConfig.startGroup || 'A'));
-
             const list = [];
-            let monthCheckIdx = 0;
-
             for (let d = 1; d <= daysInMonth; d++) {
-                const dateObj = new Date(year, monthIndex, d);
-                const dow = dateObj.getDay();
-                const noCheck = isNoVerificationDay(dow);
-                const key = formatDateKey(year, monthIndex, d);
-                const dateLabel = `${String(d).padStart(2, '0')}/${String(monthIndex + 1).padStart(2, '0')}/${year}`;
-
-                if (noCheck) {
-                    list.push({
-                        day: d,
-                        key,
-                        dayOfWeek: dow,
-                        noCheck: true,
-                        dateLabel
-                    });
-                } else {
-                    const totalCheckNumber = activeOffset + monthCheckIdx;
-                    monthCheckIdx++;
-
-                    const mod2 = ((totalCheckNumber % 2) + 2) % 2;
-                    const mod3 = ((totalCheckNumber % 3) + 3) % 3;
-
-                    let shift = SHIFTS_ORDER[(startShiftIdx + mod2) % SHIFTS_ORDER.length];
-                    let group = GROUPS_CYCLE[(startGroupIdx + mod3) % GROUPS_CYCLE.length];
-                    let isManual = false;
-
-                    const ov = scheduleConfig.overrides && scheduleConfig.overrides[key];
-                    if (ov) {
-                        if (ov.shift) { shift = ov.shift; isManual = true; }
-                        if (ov.group) { group = ov.group; isManual = true; }
-                    }
-
-                    list.push({
-                        day: d,
-                        key,
-                        dayOfWeek: dow,
-                        noCheck: false,
-                        dateLabel,
-                        shift,
-                        group,
-                        isManual
-                    });
-                }
+                list.push(getDayScheduleInfo(new Date(year, monthIndex, d)));
             }
 
             return { year, monthIndex, monthTitle, firstWeekday, list };
@@ -1354,25 +1346,24 @@
 
         function renderCalendarAndBanner() {
             const now = new Date();
-            const todayKey = formatDateKey(now.getFullYear(), now.getMonth(), now.getDate());
-            const todayMonthData = buildMonthSchedule(now.getFullYear(), now.getMonth());
-            const todayInfo = todayMonthData.list.find(x => x.key === todayKey);
+            const opDate = getOperationalDate(now);
+            const opKey = formatDateKey(opDate.getFullYear(), opDate.getMonth(), opDate.getDate());
+            const opInfo = getDayScheduleInfo(opDate);
 
-            const statusPill = document.getElementById('today-status-pill');
-            const jumpBtn = document.getElementById('btn-jump-today-group');
+            const isEarlyMorningNightShift = now.getHours() < 6;
+            const statusPill = document.getElementById('shift-status-pill');
+            const jumpBtn = document.getElementById('btn-jump-active-group');
 
-            if (todayInfo) {
-                if (todayInfo.noCheck) {
-                    statusPill.className = 'today-inline-pill is-off';
-                    statusPill.innerText = `Hoje (${todayInfo.dateLabel}): Não é necessário verificação das câmeras`;
-                    jumpBtn.style.display = 'none';
-                } else {
-                    statusPill.className = 'today-inline-pill';
-                    statusPill.innerHTML = `Hoje (${todayInfo.dateLabel}): Plantão <strong>${todayInfo.shift}</strong> • <strong>Grupo ${todayInfo.group}</strong>`;
-                    jumpBtn.style.display = 'inline-block';
-                    jumpBtn.innerText = `Abrir Grupo ${todayInfo.group}`;
-                    jumpBtn.dataset.targetGroup = todayInfo.group;
-                }
+            if (opInfo.noCheck) {
+                statusPill.className = 'shift-inline-pill is-off';
+                statusPill.innerText = `Plantão vigente (${opInfo.dateLabel}${isEarlyMorningNightShift ? ' • madrug. até 06h' : ''}): Não é necessário verificação das câmeras`;
+                jumpBtn.style.display = 'none';
+            } else {
+                statusPill.className = 'shift-inline-pill';
+                statusPill.innerHTML = `Plantão vigente (${opInfo.dateLabel}${isEarlyMorningNightShift ? ' • 18h–06h' : ''}): <strong>${opInfo.shift}</strong> • <strong>Grupo ${opInfo.group}</strong>`;
+                jumpBtn.style.display = 'inline-block';
+                jumpBtn.innerText = `Abrir Grupo ${opInfo.group}`;
+                jumpBtn.dataset.targetGroup = opInfo.group;
             }
 
             const select = document.getElementById('cal-month-select');
@@ -1388,7 +1379,6 @@
             const grid = document.getElementById('calendar-grid');
             grid.innerHTML = '';
 
-            // Células vazias antes do dia 1 (alinhamento Domingo -> Sábado)
             for (let emptyStart = 0; emptyStart < firstWeekday; emptyStart++) {
                 const emptyCell = document.createElement('div');
                 emptyCell.className = 'day-cell is-empty';
@@ -1396,28 +1386,34 @@
             }
 
             list.forEach(item => {
-                const isToday = (item.key === todayKey);
+                const isActiveShiftDay = (item.key === opKey);
                 const cell = document.createElement('div');
 
                 if (item.noCheck) {
-                    cell.className = 'day-cell is-off-day' + (isToday ? ' is-today' : '');
-                    cell.innerHTML = `
-                        <div class="cell-top-row">
-                            <span class="day-number">${String(item.day).padStart(2, '0')}</span>
-                            ${isToday ? `<span class="tag-today">HOJE</span>` : ''}
-                        </div>
-                        <div class="off-day-notice">
-                            Não é necessário verificação das câmeras
-                        </div>
-                        <div style="height: 2px;"></div>
-                    `;
-                } else {
-                    cell.className = 'day-cell' + (isToday ? ' is-today' : '');
+                    cell.className = 'day-cell is-off-day' + (isActiveShiftDay ? ' is-today' : '');
                     cell.innerHTML = `
                         <div class="cell-top-row">
                             <span class="day-number">${String(item.day).padStart(2, '0')}</span>
                             <div>
-                                ${isToday ? `<span class="tag-today">HOJE</span>` : ''}
+                                ${isActiveShiftDay ? `<span class="tag-today">PLANTÃO</span>` : ''}
+                                ${item.isManual ? `<span class="tag-manual">AJUSTE</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="cell-middle">
+                            <div class="shift-name muted-leader">${item.shift}</div>
+                            <span class="group-badge grp-${item.group}">Grupo ${item.group}</span>
+                        </div>
+                        <div class="off-day-notice">
+                            Não é necessário verificação das câmeras
+                        </div>
+                    `;
+                } else {
+                    cell.className = 'day-cell' + (isActiveShiftDay ? ' is-today' : '');
+                    cell.innerHTML = `
+                        <div class="cell-top-row">
+                            <span class="day-number">${String(item.day).padStart(2, '0')}</span>
+                            <div>
+                                ${isActiveShiftDay ? `<span class="tag-today">PLANTÃO</span>` : ''}
                                 ${item.isManual ? `<span class="tag-manual">AJUSTE</span>` : ''}
                             </div>
                         </div>
@@ -1425,14 +1421,13 @@
                             <div class="shift-name">${item.shift}</div>
                             <span class="group-badge grp-${item.group}">Grupo ${item.group}</span>
                         </div>
-                        <div style="height: 2px;"></div>
+                        <div style="height: 8px;"></div>
                     `;
                 }
 
                 grid.appendChild(cell);
             });
 
-            // Células vazias ao final para fechar a última linha no Sábado
             const totalCells = firstWeekday + list.length;
             const remainder = totalCells % 7;
             if (remainder !== 0) {
@@ -1461,7 +1456,7 @@
             const weekdayBarH = 42;
             const footerH = 44;
             const cellW = 178;
-            const cellH = 116;
+            const cellH = 128;
             const gapX = 10;
             const gapY = 10;
 
@@ -1473,7 +1468,6 @@
             ctx.fillStyle = '#050911';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Cabeçalho superior
             ctx.fillStyle = '#0f172a';
             ctx.fillRect(padX, 22, canvas.width - padX * 2, 74);
             ctx.strokeStyle = '#334155';
@@ -1491,7 +1485,6 @@
             ctx.font = 'bold 22px Segoe UI, Arial, sans-serif';
             ctx.fillText(`Calendário das Câmeras — ${monthTitle} / ${selYear}`, padX + 20, 77);
 
-            // Cabeçalho dos dias da semana (Domingo a Sábado)
             const weekdays = ['DOMINGO', 'SEGUNDA', 'TERÇA', 'QUARTA', 'QUINTA', 'SEXTA', 'SÁBADO'];
             for (let c = 0; c < 7; c++) {
                 const wx = padX + c * (cellW + gapX);
@@ -1517,8 +1510,8 @@
                 C: { bg: '#064e3b', fg: '#a7f3d0', border: '#10b981' }
             };
 
-            const now = new Date();
-            const todayKey = formatDateKey(now.getFullYear(), now.getMonth(), now.getDate());
+            const opDate = getOperationalDate(new Date());
+            const opKey = formatDateKey(opDate.getFullYear(), opDate.getMonth(), opDate.getDate());
             const gridTopY = headerH + weekdayBarH + 10;
 
             for (let slot = 0; slot < rows * 7; slot++) {
@@ -1538,17 +1531,16 @@
                 }
 
                 const item = list[dayIndex];
-                const isToday = item.key === todayKey;
+                const isActive = item.key === opKey;
 
-                ctx.fillStyle = isToday ? '#10203d' : (item.noCheck ? '#090f1c' : '#0b1220');
+                ctx.fillStyle = isActive ? '#10203d' : (item.noCheck ? '#090f1c' : '#0b1220');
                 ctx.fillRect(x, y, cellW, cellH);
 
-                ctx.strokeStyle = isToday ? '#38bdf8' : (item.noCheck ? '#1e293b' : '#334155');
-                ctx.lineWidth = isToday ? 2.5 : 1.5;
+                ctx.strokeStyle = isActive ? '#38bdf8' : (item.noCheck ? '#1e293b' : '#334155');
+                ctx.lineWidth = isActive ? 2.5 : 1.5;
                 ctx.strokeRect(x, y, cellW, cellH);
 
-                // Número do dia
-                ctx.fillStyle = isToday ? '#0284c7' : '#162238';
+                ctx.fillStyle = isActive ? '#0284c7' : '#162238';
                 ctx.fillRect(x + 10, y + 10, 28, 24);
                 ctx.fillStyle = '#f8fafc';
                 ctx.font = 'bold 13px Segoe UI, Arial, sans-serif';
@@ -1556,49 +1548,42 @@
                 ctx.fillText(String(item.day).padStart(2, '0'), x + 24, y + 27);
                 ctx.textAlign = 'left';
 
-                if (isToday) {
+                if (isActive) {
                     ctx.fillStyle = '#bae6fd';
                     ctx.font = 'bold 10px Segoe UI, Arial, sans-serif';
-                    ctx.fillText('HOJE', x + cellW - 42, y + 26);
+                    ctx.fillText('PLANTÃO', x + cellW - 56, y + 26);
                 }
+
+                ctx.fillStyle = item.noCheck ? '#cbd5e1' : '#f8fafc';
+                ctx.font = 'bold 14px Segoe UI, Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(item.shift, x + cellW / 2, y + 54);
+
+                const gStyle = groupColors[item.group] || groupColors.C;
+                ctx.fillStyle = gStyle.bg;
+                ctx.fillRect(x + 38, y + 63, cellW - 76, 22);
+                ctx.strokeStyle = gStyle.border;
+                ctx.lineWidth = 1;
+                ctx.strokeRect(x + 38, y + 63, cellW - 76, 22);
+
+                ctx.fillStyle = gStyle.fg;
+                ctx.font = 'bold 11.5px Segoe UI, Arial, sans-serif';
+                ctx.fillText(`Grupo ${item.group}`, x + cellW / 2, y + 78);
 
                 if (item.noCheck) {
                     ctx.fillStyle = '#111827';
-                    ctx.fillRect(x + 10, y + 44, cellW - 20, 58);
-                    ctx.strokeStyle = '#1e293b';
-                    ctx.lineWidth = 1;
-                    ctx.strokeRect(x + 10, y + 44, cellW - 20, 58);
-
+                    ctx.fillRect(x + 10, y + 91, cellW - 20, 28);
                     ctx.fillStyle = '#cbd5e1';
-                    ctx.font = '600 11.5px Segoe UI, Arial, sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('Não é necessário', x + cellW / 2, y + 68);
-                    ctx.fillText('verificação das câmeras', x + cellW / 2, y + 86);
-                    ctx.textAlign = 'left';
-                } else {
-                    ctx.fillStyle = '#f8fafc';
-                    ctx.font = 'bold 14.5px Segoe UI, Arial, sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText(item.shift, x + cellW / 2, y + 62);
-
-                    const gStyle = groupColors[item.group] || groupColors.A;
-                    ctx.fillStyle = gStyle.bg;
-                    ctx.fillRect(x + 36, y + 74, cellW - 72, 24);
-                    ctx.strokeStyle = gStyle.border;
-                    ctx.lineWidth = 1;
-                    ctx.strokeRect(x + 36, y + 74, cellW - 72, 24);
-
-                    ctx.fillStyle = gStyle.fg;
-                    ctx.font = 'bold 12px Segoe UI, Arial, sans-serif';
-                    ctx.fillText(`Grupo ${item.group}`, x + cellW / 2, y + 90);
-                    ctx.textAlign = 'left';
+                    ctx.font = '600 10px Segoe UI, Arial, sans-serif';
+                    ctx.fillText('Não é necessário verificação das câmeras', x + cellW / 2, y + 109);
                 }
+                ctx.textAlign = 'left';
             }
 
             ctx.fillStyle = '#94a3b8';
             ctx.font = '12px Segoe UI, Arial, sans-serif';
             ctx.fillText(
-                'Escala automática CCC • Verificação de Segunda a Quinta • Sexta, Sábado e Domingo: não é necessário verificação das câmeras.',
+                'Escala contínua CCC (Plantão noturno 18h–06h) • Sexta, Sábado e Domingo: não é necessário verificação das câmeras.',
                 padX,
                 canvas.height - 16
             );
@@ -1622,7 +1607,7 @@
                             baseYear: data.scheduleConfig.baseYear ?? 2026,
                             baseMonth: data.scheduleConfig.baseMonth ?? 11,
                             startShift: data.scheduleConfig.startShift || 'Thiago',
-                            startGroup: data.scheduleConfig.startGroup || 'A',
+                            startGroup: data.scheduleConfig.startGroup || 'C',
                             overrides: data.scheduleConfig.overrides || {}
                         };
                     }
@@ -1653,7 +1638,7 @@
 
         function sincronizarCamposAdmin() {
             document.getElementById('admin-start-shift').value = scheduleConfig.startShift || 'Thiago';
-            document.getElementById('admin-start-group').value = scheduleConfig.startGroup || 'A';
+            document.getElementById('admin-start-group').value = scheduleConfig.startGroup || 'C';
         }
 
         async function updateFirebase() {
@@ -1758,7 +1743,7 @@
                 ).join('');
 
                 const placeholderText = stMeta.isFault
-                    ? 'Ex: Cam 02 - Portão; Cam 05 - Guarita (opcional)'
+                    ? 'Ex: Cam 02 - Portão; Cam 05 - Guarita'
                     : (normStatus === 'DES' ? 'Motivo da desativação...' : '');
 
                 tr.innerHTML = `
@@ -1784,7 +1769,7 @@
             });
         }
 
-        // --- INTERAÇÕES DA TABELA ---
+        // --- INTERAÇÕES DA TABELA (COM PREENCHIMENTO AUTOMÁTICO DO ESTADO NA DESCRIÇÃO) ---
         document.getElementById('table-body').addEventListener('change', (e) => {
             const index = cameraData.findIndex(i => i.id === parseInt(e.target.dataset.id));
             if (index !== -1) {
@@ -1805,6 +1790,18 @@
                         }
                         if (!estavaComFalha) {
                             registerMonthlyIncident(item);
+                        }
+                        if (PRESET_STATUS_DESCRIPTIONS[novoStatus]) {
+                            const preset = PRESET_STATUS_DESCRIPTIONS[novoStatus];
+                            if (!item.desc || !item.desc.trim() || Object.values(PRESET_STATUS_DESCRIPTIONS).includes(item.desc.trim())) {
+                                item.desc = preset;
+                            } else if (!item.desc.toLowerCase().includes(preset.toLowerCase())) {
+                                item.desc = `${preset}; ${item.desc.trim()}`;
+                            }
+                        } else if (novoStatus === 'DEF') {
+                            if (Object.values(PRESET_STATUS_DESCRIPTIONS).includes((item.desc || '').trim())) {
+                                item.desc = '';
+                            }
                         }
                     } else {
                         delete item.defDate;
@@ -1860,7 +1857,7 @@
             document.getElementById('admin-drawer').classList.toggle('open');
         });
 
-        document.getElementById('btn-jump-today-group').addEventListener('click', (e) => {
+        document.getElementById('btn-jump-active-group').addEventListener('click', (e) => {
             const grp = e.target.dataset.targetGroup;
             if (!grp) return;
             const targetBtn = document.querySelector(`.tab-btn[data-group="${grp}"]`);
@@ -1898,12 +1895,12 @@
         });
 
         document.getElementById('btn-reset-admin-rule').addEventListener('click', async () => {
-            if (!confirm('Restaurar a escala 100% automática padrão?')) return;
+            if (!confirm('Restaurar a escala 100% automática padrão (Dia 1 = Thiago / Grupo C)?')) return;
             scheduleConfig = {
                 baseYear: 2026,
                 baseMonth: 11,
                 startShift: 'Thiago',
-                startGroup: 'A',
+                startGroup: 'C',
                 overrides: {}
             };
             document.getElementById('admin-override-day').value = '';
@@ -1934,10 +1931,10 @@
         }
 
         // ==========================================================
-        // CONSTRUTOR DO RELATÓRIO EXECUTIVO (100% COMPATÍVEL COM ZIMBRA)
+        // CONSTRUTOR DO RELATÓRIO EXECUTIVO (COM LÓGICA DE PLANTÃO 18h-06h)
         // ==========================================================
         function construirRelatorio(params) {
-            const { group, diaStr, mesStr, anoStr, dataCurta, orientation, triage } = params;
+            const { group, diaStr, mesStr, anoStr, dataCurta, shiftLeader, isNightCarryover, orientation, triage } = params;
             const dataCabecalho = `${diaStr} de ${mesStr} de ${anoStr}`;
             const maxWidth = orientation === 'horizontal' ? '1150px' : '760px';
 
@@ -1956,7 +1953,7 @@
             let triageBadgeText = '';
             if (triage === 'TODAY') {
                 filteredItems = enrichedItems.filter(i => i.dias === 0);
-                triageBadgeText = ' • FILTRO: NOVOS DE HOJE';
+                triageBadgeText = ' • FILTRO: NOVOS DO PLANTÃO';
             } else if (triage === 'CRITICAL') {
                 filteredItems = enrichedItems.filter(i => i.dias >= 1);
                 triageBadgeText = ' • FILTRO: REINCIDENTES (+1 DIA)';
@@ -1986,7 +1983,8 @@
                     .sort((a, b) => a.localeCompare(b));
             }
 
-            const subjectStr = `[CCC • GRUPO ${group}] Relação de Câmeras com Ocorrência — ${dataCurta} (${totalOcorrencias} ${totalOcorrencias === 1 ? 'local' : 'locais'}${totalCriticos > 0 ? ` | ${totalCriticos} críticos` : ''})`;
+            const leaderPart = shiftLeader ? ` • Plantão: ${shiftLeader}` : '';
+            const subjectStr = `CCC • Grupo ${group} | Câmeras com Ocorrência (${dataCurta})${leaderPart} — ${totalOcorrencias} ${totalOcorrencias === 1 ? 'local' : 'locais'}${totalCriticos > 0 ? ` • ${totalCriticos} crítico(s)` : ''}`;
 
             let rowsHtml = '';
             if (filteredItems.length === 0) {
@@ -2050,6 +2048,10 @@
                 </table>`;
             }
 
+            const turnoInfoLinha = shiftLeader
+                ? ` &nbsp;|&nbsp; Plantão: <strong>${shiftLeader}</strong>${isNightCarryover ? ' <em>(Plantão noturno 18h–06h)</em>' : ''}`
+                : '';
+
             const htmlOutput = `
 <div id="zimbra-email-body" style="font-family: 'Segoe UI', Arial, Helvetica, sans-serif; color: #1e293b; width: 100%; max-width: ${maxWidth}; margin: 0 auto;">
     <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #070d19; border-radius: 8px 8px 0 0; border-collapse: collapse;">
@@ -2062,7 +2064,7 @@
                     Relação de Câmeras com Ocorrência — Grupo ${group}
                 </div>
                 <div style="font-size: 13px; color: #cbd5e1; margin-top: 4px;">
-                    &#9703; Data do Relatório: <strong>${dataCabecalho}</strong>
+                    &#9703; Data do Plantão: <strong>${dataCabecalho}</strong>${turnoInfoLinha}
                 </div>
             </td>
             <td align="right" style="padding: 18px 22px; vertical-align: middle;">
@@ -2102,12 +2104,12 @@
     ${diffBlockHtml}
 
     <div style="background-color: #f1f5f9; border: 1px solid #cbd5e1; border-top: none; border-radius: 0 0 8px 8px; padding: 9px 16px; font-size: 11px; color: #64748b; text-align: right;">
-        Relatório gerado automaticamente pelo Sistema CCC • Conferência de Turno
+        Relatório gerado automaticamente pelo Sistema CCC • Conferência de Turno (18h às 06h)
     </div>
 </div>`.trim();
 
             let plainText = `🛡️ *RELAÇÃO DE CÂMERAS COM OCORRÊNCIA — GRUPO ${group}*\n`;
-            plainText += `📅 Data: *${dataCabecalho}* | ⚠️ Total: *${totalOcorrencias}*\n`;
+            plainText += `📅 Plantão: *${dataCabecalho}*${shiftLeader ? ` (${shiftLeader})` : ''} | ⚠️ Total: *${totalOcorrencias}*\n`;
             plainText += `🔵 INTEL: ${totalIntel} | 🟠 HIK: ${totalHik} | 🔥 Críticos (+4d): ${totalCriticos}\n`;
             plainText += `========================================\n\n`;
 
@@ -2136,7 +2138,7 @@
 
         function salvarRelatorioMemoria(state) {
             const payload = { state, timestamp: Date.now() };
-            localStorage.setItem('relatorio_ccc_v5', JSON.stringify(payload));
+            localStorage.setItem('relatorio_ccc_v6', JSON.stringify(payload));
             agendarLimpezaRelatorio(12 * 60 * 60 * 1000);
         }
 
@@ -2144,7 +2146,7 @@
             currentReportState = null;
             document.getElementById('report-preview-container').innerHTML = `<div class="preview-empty">Clique em <strong>"Gerar Relatório"</strong> abaixo para montar a tabela executiva deste grupo.</div>`;
             document.getElementById('subject-box').style.display = 'none';
-            localStorage.removeItem('relatorio_ccc_v5');
+            localStorage.removeItem('relatorio_ccc_v6');
         }
 
         function agendarLimpezaRelatorio(tempoRestante) {
@@ -2160,7 +2162,7 @@
         }
 
         function verificarRelatorioSalvo() {
-            const guardado = localStorage.getItem('relatorio_ccc_v5');
+            const guardado = localStorage.getItem('relatorio_ccc_v6');
             if (guardado) {
                 try {
                     const dados = JSON.parse(guardado);
@@ -2193,18 +2195,35 @@
             }
         }
 
-        // --- BOTÕES DO RELATÓRIO ---
+        // --- BOTÃO GERAR RELATÓRIO (ENTENDE PLANTÃO NOTURNO 18h-06h) ---
         document.getElementById('btn-generate-report').addEventListener('click', () => {
             if (currentGroup === 'ARQUIVADOS') return;
-            const dataAtual = new Date();
-            let diaInput = prompt("Qual o dia do relatório?", dataAtual.getDate());
+            const agora = new Date();
+            const isNightCarryover = agora.getHours() < 6;
+            const opDate = getOperationalDate(agora);
+            const opSchedule = getDayScheduleInfo(opDate);
+
+            const defaultDay = opDate.getDate();
+            let diaInput = prompt(
+                isNightCarryover
+                    ? `Horário atual (${agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}): o plantão noturno pertence ao dia ${defaultDay} (${opSchedule.shift}). Confirme ou altere o dia do relatório:`
+                    : `Qual o dia do plantão referente ao relatório?`,
+                defaultDay
+            );
             if (!diaInput) return;
 
-            const diaStr = diaInput.toString().trim().padStart(2, '0');
-            const mesNum = (dataAtual.getMonth() + 1).toString().padStart(2, '0');
-            const mesStr = dataAtual.toLocaleDateString('pt-BR', { month: 'long' });
-            const anoStr = dataAtual.getFullYear();
+            const diaNum = parseInt(diaInput.toString().trim(), 10);
+            const diaStr = String(isNaN(diaNum) ? defaultDay : diaNum).padStart(2, '0');
+
+            const refYear = opDate.getFullYear();
+            const refMonthIdx = opDate.getMonth();
+            const mesNum = (refMonthIdx + 1).toString().padStart(2, '0');
+            const mesStr = new Date(refYear, refMonthIdx, diaNum || defaultDay).toLocaleDateString('pt-BR', { month: 'long' });
+            const anoStr = refYear;
             const dataCurta = `${diaStr}/${mesNum}/${anoStr}`;
+
+            const chosenDateObj = new Date(refYear, refMonthIdx, diaNum || defaultDay);
+            const chosenSchedule = getDayScheduleInfo(chosenDateObj);
 
             currentReportState = {
                 group: currentGroup,
@@ -2212,6 +2231,8 @@
                 mesStr,
                 anoStr,
                 dataCurta,
+                shiftLeader: chosenSchedule.shift,
+                isNightCarryover: isNightCarryover && ((diaNum || defaultDay) === defaultDay),
                 orientation: document.getElementById('report-orientation').value,
                 triage: document.getElementById('report-triage').value
             };
